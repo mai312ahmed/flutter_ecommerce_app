@@ -1,0 +1,25 @@
+﻿00:00 +0: loading C:/Users/lenovo/Desktop/desktop/apps/flutter_ecommerce_app/test/features/cart/cart_cubit_test.dart
+00:00 +0: C:/Users/lenovo/Desktop/desktop/apps/flutter_ecommerce_app/test/features/cart/cart_cubit_test.dart: CartCubit - loadCart emits loading then loaded when use case succeeds
+00:00 +1: C:/Users/lenovo/Desktop/desktop/apps/flutter_ecommerce_app/test/features/cart/cart_cubit_test.dart: CartCubit - loadCart emits loading then error when use case fails
+00:00 +2: C:/Users/lenovo/Desktop/desktop/apps/flutter_ecommerce_app/test/features/cart/cart_cubit_test.dart: CartCubit - addToCart calls addToCartUseCase then reloads cart on success
+00:00 +3: C:/Users/lenovo/Desktop/desktop/apps/flutter_ecommerce_app/test/features/cart/cart_cubit_test.dart: CartCubit - clearCart calls clearCartUseCase then reloads on success
+00:00 +4: C:/Users/lenovo/Desktop/desktop/apps/flutter_ecommerce_app/test/features/cart/cart_cubit_test.dart: CartCubit - coupon logic applyCoupon sets coupon in state when valid
+00:00 +5: C:/Users/lenovo/Desktop/desktop/apps/flutter_ecommerce_app/test/features/cart/cart_cubit_test.dart: CartCubit - coupon logic applyCoupon with minOrderValue fails when subtotal is below minimum
+00:00 +6: C:/Users/lenovo/Desktop/desktop/apps/flutter_ecommerce_app/test/features/cart/cart_cubit_test.dart: CartCubit - coupon logic removeCoupon clears applied coupon
+00:01 +7: C:/Users/lenovo/Desktop/desktop/apps/flutter_ecommerce_app/test/features/products/product_cubit_test.dart: ProductCubit - loadProducts emits loading then loaded with products on success
+00:01 +8: C:/Users/lenovo/Desktop/desktop/apps/flutter_ecommerce_app/test/features/products/product_cubit_test.dart: ProductCubit - loadProducts emits loading then error on failure
+00:01 +9: C:/Users/lenovo/Desktop/desktop/apps/flutter_ecommerce_app/test/features/products/product_cubit_test.dart: ProductCubit - loadProducts sets hasReachedMax=true when fewer products than limit returned
+00:01 +10: C:/Users/lenovo/Desktop/desktop/apps/flutter_ecommerce_app/test/features/products/product_cubit_test.dart: ProductCubit - loadProducts appends products when isLoadMore=true
+00:01 +11: C:/Users/lenovo/Desktop/desktop/apps/flutter_ecommerce_app/test/features/products/product_cubit_test.dart: ProductCubit - loadCategories emits loaded categories on success
+00:01 +12: C:/Users/lenovo/Desktop/desktop/apps/flutter_ecommerce_app/test/features/products/product_cubit_test.dart: ProductCubit - loadCategories emits error categoryStatus on failure
+00:03 +13: C:/Users/lenovo/Desktop/desktop/apps/flutter_ecommerce_app/test/features/wallet/wallet_cubit_test.dart: WalletCubit - loadWalletData emits loading then loaded with balance and transactions
+00:03 +14: C:/Users/lenovo/Desktop/desktop/apps/flutter_ecommerce_app/test/features/wallet/wallet_cubit_test.dart: WalletCubit - loadWalletData emits error when balance fetch fails
+00:03 +15: C:/Users/lenovo/Desktop/desktop/apps/flutter_ecommerce_app/test/features/wallet/wallet_cubit_test.dart: WalletCubit - topUp calls topUpWallet and reloads after successful Stripe payment
+WalletCubit: topUp called with amount: 50.0
+WalletCubit: isPaymentSuccessful: true
+00:03 +16: C:/Users/lenovo/Desktop/desktop/apps/flutter_ecommerce_app/test/features/wallet/wallet_cubit_test.dart: WalletCubit - topUp emits error when Stripe payment fails
+WalletCubit: topUp called with amount: 50.0
+WalletCubit: isPaymentSuccessful: false
+00:03 +17: C:/Users/lenovo/Desktop/desktop/apps/flutter_ecommerce_app/test/features/wallet/wallet_cubit_test.dart: WalletCubit - pay calls payWallet and reloads on success
+00:03 +18: C:/Users/lenovo/Desktop/desktop/apps/flutter_ecommerce_app/test/features/wallet/wallet_cubit_test.dart: WalletCubit - pay emits error when pay fails
+00:03 +19: All tests passed!
