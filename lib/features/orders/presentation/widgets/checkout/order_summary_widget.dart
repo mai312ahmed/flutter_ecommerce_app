@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
 import 'package:flutter_ecommerce_app/features/cart/domain/entities/cart_item.dart';
 
@@ -30,13 +31,15 @@ class _OrderSummaryWidgetState extends State<OrderSummaryWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     return Container(
       decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
+        color: theme.cardColor,
         borderRadius: BorderRadius.circular(ResponsiveHelper.radius(12)),
         boxShadow: [
           BoxShadow(
-            color: Theme.of(context).shadowColor.withValues(alpha: 0.05),
+            color: theme.shadowColor.withValues(alpha: 0.05),
             blurRadius: ResponsiveHelper.width(10),
             offset: Offset(0, ResponsiveHelper.height(4)),
           ),
@@ -60,7 +63,7 @@ class _OrderSummaryWidgetState extends State<OrderSummaryWidget> {
                 children: [
                   Text(
                     'checkout.order_summary'.tr(),
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    style: theme.textTheme.titleLarge?.copyWith(
                       fontSize: ResponsiveHelper.fontSize(16),
                       fontWeight: FontWeight.bold,
                     ),
@@ -69,7 +72,7 @@ class _OrderSummaryWidgetState extends State<OrderSummaryWidget> {
                     _isExpanded
                         ? Icons.keyboard_arrow_up
                         : Icons.keyboard_arrow_down,
-                    color: Theme.of(context).primaryColor,
+                    color: theme.primaryColor,
                     size: ResponsiveHelper.width(24),
                   ),
                 ],
@@ -102,9 +105,7 @@ class _OrderSummaryWidgetState extends State<OrderSummaryWidget> {
                                   height: ResponsiveHelper.width(24),
                                   alignment: Alignment.center,
                                   decoration: BoxDecoration(
-                                    color: Theme.of(
-                                      context,
-                                    ).primaryColor.withValues(alpha: 0.1),
+                                    color: theme.primaryColor.withValues(alpha: 0.1),
                                     borderRadius: BorderRadius.circular(
                                       ResponsiveHelper.radius(4),
                                     ),
@@ -114,7 +115,7 @@ class _OrderSummaryWidgetState extends State<OrderSummaryWidget> {
                                     style: TextStyle(
                                       fontSize: ResponsiveHelper.fontSize(12),
                                       fontWeight: FontWeight.bold,
-                                      color: Theme.of(context).primaryColor,
+                                      color: theme.primaryColor,
                                     ),
                                   ),
                                 ),
@@ -156,8 +157,8 @@ class _OrderSummaryWidgetState extends State<OrderSummaryWidget> {
                               ? 'cart.free'.tr()
                               : '\$${widget.shipping.toStringAsFixed(2)}',
                           valueColor: widget.shipping == 0
-                              ? Colors.green
-                              : Colors.black,
+                              ? (colorsExtension?.success ?? Colors.green)
+                              : theme.textTheme.bodyLarge?.color,
                           isBold: widget.shipping == 0,
                         ),
 
@@ -171,7 +172,7 @@ class _OrderSummaryWidgetState extends State<OrderSummaryWidget> {
                                   Text(
                                     'cart.coupon_code'.tr(),
                                     style: TextStyle(
-                                      color: Colors.green,
+                                      color: colorsExtension?.success ?? Colors.green,
                                       fontSize: ResponsiveHelper.fontSize(14),
                                     ),
                                   ),
@@ -179,16 +180,16 @@ class _OrderSummaryWidgetState extends State<OrderSummaryWidget> {
                                     Text(
                                       ' (${widget.appliedCouponCode})',
                                       style: TextStyle(
-                                        color: Colors.green,
+                                        color: colorsExtension?.success ?? Colors.green,
                                         fontSize: ResponsiveHelper.fontSize(12),
                                       ),
                                     ),
                                 ],
-                              ),
+                               ),
                               Text(
                                 '-\$${widget.discount.toStringAsFixed(2)}',
                                 style: TextStyle(
-                                  color: Colors.green,
+                                  color: colorsExtension?.success ?? Colors.green,
                                   fontWeight: FontWeight.bold,
                                   fontSize: ResponsiveHelper.fontSize(14),
                                 ),
@@ -228,7 +229,7 @@ class _OrderSummaryWidgetState extends State<OrderSummaryWidget> {
                             '\$${(widget.subtotal + widget.shipping).toStringAsFixed(2)}',
                             style: TextStyle(
                               fontSize: ResponsiveHelper.fontSize(12),
-                              color: Colors.grey,
+                              color: theme.hintColor,
                               decoration: TextDecoration.lineThrough,
                             ),
                           ),
@@ -237,7 +238,7 @@ class _OrderSummaryWidgetState extends State<OrderSummaryWidget> {
                             style: TextStyle(
                               fontSize: ResponsiveHelper.fontSize(18),
                               fontWeight: FontWeight.bold,
-                              color: Theme.of(context).primaryColor,
+                              color: theme.primaryColor,
                             ),
                           ),
                         ],
@@ -248,7 +249,7 @@ class _OrderSummaryWidgetState extends State<OrderSummaryWidget> {
                         style: TextStyle(
                           fontSize: ResponsiveHelper.fontSize(18),
                           fontWeight: FontWeight.bold,
-                          color: Theme.of(context).primaryColor,
+                          color: theme.primaryColor,
                         ),
                       ),
                   ],
@@ -267,20 +268,21 @@ class _OrderSummaryWidgetState extends State<OrderSummaryWidget> {
     Color? valueColor,
     bool isBold = false,
   }) {
+    final theme = Theme.of(context);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
           title,
           style: TextStyle(
-            color: Colors.grey[600],
+            color: theme.hintColor,
             fontSize: ResponsiveHelper.fontSize(14),
           ),
         ),
         Text(
           value,
           style: TextStyle(
-            color: valueColor ?? Colors.black,
+            color: valueColor ?? theme.textTheme.bodyLarge?.color,
             fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
             fontSize: ResponsiveHelper.fontSize(14),
           ),

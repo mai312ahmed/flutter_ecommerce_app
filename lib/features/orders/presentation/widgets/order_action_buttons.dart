@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/utils/responsive_helper.dart';
@@ -48,6 +49,7 @@ class OrderActionButtons extends StatelessWidget {
   }
 
   Widget _buildTrackButton(BuildContext context) {
+    final theme = Theme.of(context);
     return Padding(
       padding: ResponsiveHelper.padding(top: 24),
       child: SizedBox(
@@ -60,7 +62,7 @@ class OrderActionButtons extends StatelessWidget {
             arguments: order,
           ),
           style: ElevatedButton.styleFrom(
-            backgroundColor: Theme.of(context).primaryColor,
+            backgroundColor: theme.primaryColor,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(ResponsiveHelper.radius(12)),
             ),
@@ -70,7 +72,7 @@ class OrderActionButtons extends StatelessWidget {
             style: TextStyle(
               fontSize: ResponsiveHelper.fontSize(16),
               fontWeight: FontWeight.bold,
-              color: Colors.white,
+              color: theme.colorScheme.onPrimary,
             ),
           ),
         ),
@@ -79,6 +81,7 @@ class OrderActionButtons extends StatelessWidget {
   }
 
   Widget _buildCancelButton(BuildContext context, bool isLoading) {
+    final theme = Theme.of(context);
     return Padding(
       padding: ResponsiveHelper.padding(top: 12),
       child: SizedBox(
@@ -87,18 +90,18 @@ class OrderActionButtons extends StatelessWidget {
         child: OutlinedButton(
           onPressed: isLoading ? null : () => _showCancelDialog(context),
           style: OutlinedButton.styleFrom(
-            side: const BorderSide(color: Colors.red),
+            side: BorderSide(color: theme.colorScheme.error),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(ResponsiveHelper.radius(12)),
             ),
           ),
           child: isLoading
-              ? const SizedBox(
+              ? SizedBox(
                   width: 20,
                   height: 20,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: Colors.red,
+                    color: theme.colorScheme.error,
                   ),
                 )
               : Text(
@@ -106,7 +109,7 @@ class OrderActionButtons extends StatelessWidget {
                   style: TextStyle(
                     fontSize: ResponsiveHelper.fontSize(16),
                     fontWeight: FontWeight.bold,
-                    color: Colors.red,
+                    color: theme.colorScheme.error,
                   ),
                 ),
         ),
@@ -115,6 +118,9 @@ class OrderActionButtons extends StatelessWidget {
   }
 
   Widget _buildReturnButton(BuildContext context, bool isLoading) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
+    final warningColor = colorsExtension?.warning ?? Colors.orange;
     return Padding(
       padding: ResponsiveHelper.padding(top: 12),
       child: SizedBox(
@@ -123,18 +129,18 @@ class OrderActionButtons extends StatelessWidget {
         child: OutlinedButton(
           onPressed: isLoading ? null : () => _showReturnDialog(context),
           style: OutlinedButton.styleFrom(
-            side: const BorderSide(color: Colors.orange),
+            side: BorderSide(color: warningColor),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(ResponsiveHelper.radius(12)),
             ),
           ),
           child: isLoading
-              ? const SizedBox(
+              ? SizedBox(
                   width: 20,
                   height: 20,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: Colors.orange,
+                    color: warningColor,
                   ),
                 )
               : Text(
@@ -142,7 +148,7 @@ class OrderActionButtons extends StatelessWidget {
                   style: TextStyle(
                     fontSize: ResponsiveHelper.fontSize(16),
                     fontWeight: FontWeight.bold,
-                    color: Colors.orange,
+                    color: warningColor,
                   ),
                 ),
         ),
@@ -151,6 +157,7 @@ class OrderActionButtons extends StatelessWidget {
   }
 
   Widget _buildCancelReturnButton(BuildContext context, bool isLoading) {
+    final theme = Theme.of(context);
     return Padding(
       padding: ResponsiveHelper.padding(top: 12),
       child: SizedBox(
@@ -159,18 +166,18 @@ class OrderActionButtons extends StatelessWidget {
         child: ElevatedButton(
           onPressed: isLoading ? null : () => _showCancelReturnDialog(context),
           style: ElevatedButton.styleFrom(
-            backgroundColor: Theme.of(context).primaryColor,
+            backgroundColor: theme.primaryColor,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(ResponsiveHelper.radius(12)),
             ),
           ),
           child: isLoading
-              ? const SizedBox(
+              ? SizedBox(
                   width: 20,
                   height: 20,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: Colors.white,
+                    color: theme.colorScheme.onPrimary,
                   ),
                 )
               : Text(
@@ -178,7 +185,7 @@ class OrderActionButtons extends StatelessWidget {
                   style: TextStyle(
                     fontSize: ResponsiveHelper.fontSize(16),
                     fontWeight: FontWeight.bold,
-                    color: Colors.white,
+                    color: theme.colorScheme.onPrimary,
                   ),
                 ),
         ),
@@ -187,6 +194,7 @@ class OrderActionButtons extends StatelessWidget {
   }
 
   void _showCancelDialog(BuildContext context) {
+    final theme = Theme.of(context);
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -204,7 +212,7 @@ class OrderActionButtons extends StatelessWidget {
             },
             child: Text(
               'common.yes'.tr(),
-              style: const TextStyle(color: Colors.red),
+              style: TextStyle(color: theme.colorScheme.error),
             ),
           ),
         ],
@@ -213,6 +221,8 @@ class OrderActionButtons extends StatelessWidget {
   }
 
   void _showReturnDialog(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -230,7 +240,9 @@ class OrderActionButtons extends StatelessWidget {
             },
             child: Text(
               'common.yes'.tr(),
-              style: const TextStyle(color: Colors.orange),
+              style: TextStyle(
+                color: colorsExtension?.warning ?? Colors.orange,
+              ),
             ),
           ),
         ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import '../../../../core/theme/app_colors_extension.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../domain/entities/order.dart';
 import '../utils/order_status_extension.dart';
@@ -11,16 +12,18 @@ class OrderDetailsHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     final statusColor = order.status.color;
     return Container(
       width: double.infinity,
       padding: ResponsiveHelper.padding(all: 16),
       decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
+        color: theme.cardColor,
         borderRadius: BorderRadius.circular(ResponsiveHelper.radius(12)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: (colorsExtension?.shadow ?? Colors.black).withValues(alpha: 0.05),
             blurRadius: ResponsiveHelper.radius(10),
             offset: Offset(0, ResponsiveHelper.height(4)),
           ),
@@ -44,7 +47,7 @@ class OrderDetailsHeader extends StatelessWidget {
           SizedBox(height: ResponsiveHelper.height(8)),
           Text(
             DateFormat.yMMMd().add_jm().format(order.date),
-            style: TextStyle(color: Colors.grey[600]),
+            style: TextStyle(color: theme.hintColor),
           ),
           SizedBox(height: ResponsiveHelper.height(12)),
           Container(

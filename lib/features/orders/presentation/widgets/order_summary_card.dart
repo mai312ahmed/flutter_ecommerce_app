@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import '../../../../core/theme/app_colors_extension.dart';
 import '../../../../core/utils/responsive_helper.dart';
 
 class OrderSummaryCard extends StatelessWidget {
@@ -9,15 +10,17 @@ class OrderSummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     return Container(
       width: double.infinity,
       padding: ResponsiveHelper.padding(all: 16),
       decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
+        color: theme.cardColor,
         borderRadius: BorderRadius.circular(ResponsiveHelper.radius(12)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: (colorsExtension?.shadow ?? Colors.black).withValues(alpha: 0.05),
             blurRadius: ResponsiveHelper.radius(10),
             offset: Offset(0, ResponsiveHelper.height(4)),
           ),

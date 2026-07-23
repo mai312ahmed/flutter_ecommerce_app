@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import 'package:cloud_firestore/cloud_firestore.dart' hide Order;
 import 'package:equatable/equatable.dart';
 import 'package:flutter_ecommerce_app/core/error/failures.dart';
 import 'package:flutter_ecommerce_app/core/usecase/usecase.dart';
@@ -28,6 +29,41 @@ class OrderCubit extends Cubit<OrderState> {
     this.returnOrderUseCase,
     this.cancelReturnOrderUseCase,
   ) : super(const OrderState());
+
+  Future<String?> checkStock(List<CartItem> items) async {
+    try {
+      final firestore = FirebaseFirestore.instance;
+      for (var item in items) {
+        final doc = await firestore
+            .collection('products')
+            .doc(item.product.id.toString())
+            .get();
+        if (!doc.exists) {
+          return 'Product ${item.product.titleEn} not found';
+        }
+        final data = doc.data();
+        int stock = data?['stock'] ?? 0;
+
+        if (item.color != null || item.size != null) {
+          final colorStock = data?['colorStock'] as Map<String, dynamic>?;
+          if (colorStock != null) {
+            final colorKey = item.color ?? 'default';
+            final sizesMap = colorStock[colorKey] as Map<String, dynamic>?;
+            if (sizesMap != null && item.size != null) {
+              stock = (sizesMap[item.size!] as num?)?.toInt() ?? 0;
+            }
+          }
+        }
+
+        if (stock < item.quantity) {
+          return item.product.titleEn;
+        }
+      }
+      return null;
+    } catch (e) {
+      return 'Error checking stock';
+    }
+  }
 
   Future<void> loadOrders() async {
     emit(state.copyWith(status: OrderLoadingStatus.loading));

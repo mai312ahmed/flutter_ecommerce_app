@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ecommerce_app/core/router/app_router.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
 
 class OrderSuccessPage extends StatelessWidget {
@@ -8,6 +9,9 @@ class OrderSuccessPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
+
     return Scaffold(
       body: Center(
         child: Padding(
@@ -17,7 +21,7 @@ class OrderSuccessPage extends StatelessWidget {
             children: [
               Icon(
                 Icons.check_circle_outline,
-                color: Colors.green,
+                color: colorsExtension?.success ?? Colors.green,
                 size: ResponsiveHelper.radius(100),
               ),
               SizedBox(height: ResponsiveHelper.height(24)),
@@ -26,7 +30,7 @@ class OrderSuccessPage extends StatelessWidget {
                 style: TextStyle(
                   fontSize: ResponsiveHelper.fontSize(24),
                   fontWeight: FontWeight.bold,
-                  color: Theme.of(context).textTheme.titleLarge?.color,
+                  color: theme.textTheme.titleLarge?.color,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -36,7 +40,7 @@ class OrderSuccessPage extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: ResponsiveHelper.fontSize(16),
-                  color: Colors.grey,
+                  color: theme.hintColor,
                   height: 1.5,
                 ),
               ),

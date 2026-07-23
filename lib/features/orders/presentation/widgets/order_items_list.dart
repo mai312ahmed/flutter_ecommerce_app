@@ -11,6 +11,7 @@ class OrderItemsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     if (items.isEmpty) {
       return Padding(
         padding: ResponsiveHelper.padding(vertical: 8),
@@ -18,7 +19,7 @@ class OrderItemsList extends StatelessWidget {
           child: Text(
             'orders.no_items'.tr(),
             style: TextStyle(
-              color: Colors.grey,
+              color: theme.hintColor,
               fontStyle: FontStyle.italic,
               fontSize: ResponsiveHelper.fontSize(14),
             ),
@@ -38,6 +39,7 @@ class OrderItemsList extends StatelessWidget {
   }
 
   Widget _buildItem(BuildContext context, OrderItem item) {
+    final theme = Theme.of(context);
     return Padding(
       padding: ResponsiveHelper.padding(vertical: 8),
       child: Row(
@@ -61,7 +63,7 @@ class OrderItemsList extends StatelessWidget {
                 Text(
                   '${item.quantity} x ${'common.currency'.tr()}${item.price}',
                   style: TextStyle(
-                    color: Colors.grey[600],
+                    color: theme.hintColor,
                     fontSize: ResponsiveHelper.fontSize(12),
                   ),
                 ),
@@ -81,6 +83,7 @@ class OrderItemsList extends StatelessWidget {
   }
 
   Widget _buildImage(BuildContext context, String imageUrl) {
+    final theme = Theme.of(context);
     return ClipRRect(
       borderRadius: BorderRadius.circular(ResponsiveHelper.radius(8)),
       child: CachedNetworkImage(
@@ -89,8 +92,8 @@ class OrderItemsList extends StatelessWidget {
         height: ResponsiveHelper.width(60),
         fit: BoxFit.cover,
         errorWidget: (context, url, error) => Container(
-          color: Theme.of(context).dividerColor.withValues(alpha: 0.1),
-          child: const Icon(Icons.image_not_supported, color: Colors.grey),
+          color: theme.dividerColor.withValues(alpha: 0.1),
+          child: Icon(Icons.image_not_supported, color: theme.hintColor),
         ),
       ),
     );

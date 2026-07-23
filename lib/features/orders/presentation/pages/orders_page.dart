@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/core/di/injection.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_ecommerce_app/features/orders/presentation/cubit/order_cubit.dart';
 
 import 'package:flutter_ecommerce_app/features/orders/presentation/widgets/orders_shimmer.dart';
@@ -52,6 +53,8 @@ class OrdersPage extends StatelessWidget {
                 ).copyWith(bottom: ResponsiveHelper.height(100)),
                 itemCount: state.orders.length,
                 itemBuilder: (context, index) {
+                  final theme = Theme.of(context);
+                  final colorsExtension = theme.extension<AppColorsExtension>();
                   final order = state.orders[index];
                   final statusText = order.status.localizedName;
                   final statusColor = order.status.color;
@@ -61,13 +64,14 @@ class OrdersPage extends StatelessWidget {
                       bottom: ResponsiveHelper.height(16),
                     ),
                     decoration: BoxDecoration(
-                      color: Theme.of(context).cardColor,
+                      color: theme.cardColor,
                       borderRadius: BorderRadius.circular(
                         ResponsiveHelper.radius(16),
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.05),
+                          color: (colorsExtension?.shadow ?? Colors.black)
+                              .withValues(alpha: 0.05),
                           blurRadius: ResponsiveHelper.radius(10),
                           offset: Offset(0, ResponsiveHelper.height(4)),
                         ),

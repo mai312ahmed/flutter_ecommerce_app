@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_ecommerce_app/features/orders/domain/entities/order.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/core/di/injection.dart';
@@ -30,7 +31,7 @@ class OrderDetailsView extends StatelessWidget {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Text('order_details'.tr()),
+        title: Text('order_details.title'.tr()),
         centerTitle: true,
         elevation: 0,
       ),
@@ -42,11 +43,13 @@ class OrderDetailsView extends StatelessWidget {
   }
 
   void _onOrderStateChanged(BuildContext context, OrderState state) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     if (state.status == OrderLoadingStatus.loaded) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('order_action.cancel_success'.tr()),
-          backgroundColor: Colors.green,
+          backgroundColor: colorsExtension?.success ?? Colors.green,
         ),
       );
       Navigator.pop(context, true);
@@ -54,7 +57,7 @@ class OrderDetailsView extends StatelessWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(state.errorMessage),
-          backgroundColor: Colors.red,
+          backgroundColor: theme.colorScheme.error,
         ),
       );
     }

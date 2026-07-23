@@ -22,7 +22,7 @@ class OrderState extends Equatable {
     this.orders = const [],
     this.errorMessage = '',
   });
-
+  
   OrderState copyWith({
     OrderLoadingStatus? status,
     List<Order>? orders,

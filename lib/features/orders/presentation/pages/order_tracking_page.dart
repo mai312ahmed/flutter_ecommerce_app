@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
 import 'package:flutter_ecommerce_app/features/orders/domain/entities/order.dart';
 import 'package:flutter_ecommerce_app/features/orders/presentation/utils/order_status_extension.dart';
@@ -34,6 +35,8 @@ class OrderTrackingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     final history = order.statusHistory.isNotEmpty
         ? order.statusHistory
         : [OrderStatusHistoryItem(status: order.status, date: order.date)];
@@ -49,16 +52,16 @@ class OrderTrackingPage extends StatelessWidget {
     }).toList();
 
     return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
         title: Text('tracking.title'.tr()),
         centerTitle: true,
-        backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
+        backgroundColor: theme.appBarTheme.backgroundColor,
         elevation: 0,
         leading: IconButton(
           icon: Icon(
             Icons.arrow_back,
-            color: Theme.of(context).appBarTheme.iconTheme?.color,
+            color: theme.appBarTheme.iconTheme?.color,
           ),
           onPressed: () => Navigator.pop(context),
         ),
@@ -82,7 +85,8 @@ class OrderTrackingPage extends StatelessWidget {
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.05),
+                        color: (colorsExtension?.shadow ?? Colors.black)
+                            .withValues(alpha: 0.05),
                         blurRadius: ResponsiveHelper.radius(10),
                         offset: Offset(0, ResponsiveHelper.height(4)),
                       ),
@@ -169,7 +173,7 @@ class OrderTrackingPage extends StatelessWidget {
                                 child: isCompleted
                                     ? Icon(
                                         Icons.check,
-                                        color: Colors.white,
+                                        color: theme.colorScheme.onPrimary,
                                         size: ResponsiveHelper.radius(16),
                                       )
                                     : null,
