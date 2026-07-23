@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
 
 class ProductSizeSelector extends StatelessWidget {
@@ -19,6 +20,9 @@ class ProductSizeSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (sizes.isEmpty) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
+    final warningColor = colorsExtension?.warning ?? Colors.orange;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -28,7 +32,7 @@ class ProductSizeSelector extends StatelessWidget {
           style: TextStyle(
             fontSize: ResponsiveHelper.fontSize(14),
             fontWeight: FontWeight.bold,
-            color: Theme.of(context).textTheme.titleMedium?.color,
+            color: theme.textTheme.titleMedium?.color,
           ),
         ),
         SizedBox(height: ResponsiveHelper.height(8)),
@@ -52,27 +56,23 @@ class ProductSizeSelector extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? Theme.of(context).primaryColor
-                        : Theme.of(context).cardColor,
+                        ? theme.primaryColor
+                        : theme.cardColor,
                     borderRadius: BorderRadius.circular(
                       ResponsiveHelper.radius(12),
                     ),
                     border: Border.all(
                       color: isSelected
-                          ? Theme.of(context).primaryColor
+                          ? theme.primaryColor
                           : isLowStock
-                          ? Colors.orange
-                          : Theme.of(
-                              context,
-                            ).dividerColor.withValues(alpha: 0.2),
+                          ? warningColor
+                          : theme.dividerColor.withValues(alpha: 0.2),
                       width: isLowStock && !isSelected ? 1.5 : 1.0,
                     ),
                     boxShadow: [
                       if (isSelected)
                         BoxShadow(
-                          color: Theme.of(
-                            context,
-                          ).primaryColor.withValues(alpha: 0.3),
+                          color: theme.primaryColor.withValues(alpha: 0.3),
                           blurRadius: ResponsiveHelper.radius(8),
                           offset: Offset(0, ResponsiveHelper.height(4)),
                         ),
@@ -86,10 +86,10 @@ class ProductSizeSelector extends StatelessWidget {
                           sizes[index],
                           style: TextStyle(
                             color: isSelected
-                                ? Colors.white
+                                ? theme.colorScheme.onPrimary
                                 : isOutOfStock
-                                ? Theme.of(context).disabledColor
-                                : Theme.of(context).textTheme.bodyLarge?.color,
+                                ? theme.disabledColor
+                                : theme.textTheme.bodyLarge?.color,
                             fontWeight: FontWeight.bold,
                             fontSize: ResponsiveHelper.fontSize(12),
                             decoration: isOutOfStock
@@ -99,14 +99,14 @@ class ProductSizeSelector extends StatelessWidget {
                         ),
                       ),
                       if (isLowStock)
-                        Positioned(
+                        PositionedDirectional(
                           top: -2,
-                          right: -2,
+                          end: -2,
                           child: Container(
                             width: 8,
                             height: 8,
-                            decoration: const BoxDecoration(
-                              color: Colors.orange,
+                            decoration: BoxDecoration(
+                              color: warningColor,
                               shape: BoxShape.circle,
                             ),
                           ),
@@ -127,19 +127,19 @@ class ProductSizeSelector extends StatelessWidget {
             padding: EdgeInsets.only(top: ResponsiveHelper.height(8)),
             child: Row(
               children: [
-                const Icon(Icons.info_outline, color: Colors.orange, size: 16),
+                Icon(Icons.info_outline, color: warningColor, size: 16),
                 SizedBox(width: ResponsiveHelper.width(4)),
                 Text(
                   'product_details.low_stock'.tr(),
                   style: TextStyle(
-                    color: Colors.orange,
+                    color: warningColor,
                     fontSize: ResponsiveHelper.fontSize(12),
                   ),
                 ),
                 Text(
                   ' (${stockPerSize![sizes[selectedIndex]]} ${"common.left".tr()})',
                   style: TextStyle(
-                    color: Colors.orange,
+                    color: warningColor,
                     fontSize: ResponsiveHelper.fontSize(12),
                   ),
                 ),

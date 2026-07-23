@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
 
 class ProductColorSelector extends StatelessWidget {
@@ -17,6 +18,8 @@ class ProductColorSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (colors.isEmpty) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -26,7 +29,7 @@ class ProductColorSelector extends StatelessWidget {
           style: TextStyle(
             fontSize: ResponsiveHelper.fontSize(14),
             fontWeight: FontWeight.bold,
-            color: Theme.of(context).textTheme.titleMedium?.color,
+            color: theme.textTheme.titleMedium?.color,
           ),
         ),
         SizedBox(height: ResponsiveHelper.height(12)),
@@ -37,13 +40,15 @@ class ProductColorSelector extends StatelessWidget {
             return GestureDetector(
               onTap: () => onColorSelected(index),
               child: Container(
-                margin: EdgeInsets.only(right: ResponsiveHelper.width(12)),
+                margin: EdgeInsetsDirectional.only(
+                  end: ResponsiveHelper.width(12),
+                ),
                 padding: ResponsiveHelper.padding(all: 2),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
                     color: selectedIndex == index
-                        ? Theme.of(context).primaryColor
+                        ? theme.primaryColor
                         : Colors.transparent,
                     width: 2,
                   ),
@@ -56,13 +61,14 @@ class ProductColorSelector extends StatelessWidget {
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.1),
+                        color: (colorsExtension?.shadow ?? Colors.black)
+                            .withValues(alpha: 0.1),
                         blurRadius: ResponsiveHelper.radius(5),
                         offset: Offset(0, ResponsiveHelper.height(2)),
                       ),
                     ],
                     border: color == Colors.white
-                        ? Border.all(color: Colors.grey.shade300)
+                        ? Border.all(color: theme.dividerColor)
                         : null,
                   ),
                   child: selectedIndex == index

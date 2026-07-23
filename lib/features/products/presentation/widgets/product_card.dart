@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_ecommerce_app/core/widgets/custom_shimmer.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
@@ -22,6 +23,8 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     return FadeInWidget(
       child: GestureDetector(
         onTap: onTap,
@@ -90,7 +93,8 @@ class ProductCard extends StatelessWidget {
                                 shape: BoxShape.circle,
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.black.withValues(alpha: 0.1),
+                                    color: (colorsExtension?.shadow ?? Colors.black)
+                                        .withValues(alpha: 0.1),
                                     blurRadius: ResponsiveHelper.radius(4),
                                     offset: Offset(
                                       0,
@@ -105,8 +109,8 @@ class ProductCard extends StatelessWidget {
                                     : Icons.favorite_border,
                                 size: ResponsiveHelper.radius(18),
                                 color: isWishlisted
-                                    ? Colors.red
-                                    : Theme.of(context).iconTheme.color,
+                                    ? theme.colorScheme.error
+                                    : theme.iconTheme.color,
                               ),
                             ),
                           );
@@ -176,7 +180,7 @@ class ProductCard extends StatelessWidget {
                             Icon(
                               Icons.star,
                               size: ResponsiveHelper.radius(16),
-                              color: Colors.amber,
+                              color: colorsExtension?.ratingActive ?? Colors.amber,
                             ),
                             SizedBox(width: ResponsiveHelper.width(2)),
                             Text(

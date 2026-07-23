@@ -72,52 +72,56 @@ class ProductDetailsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      appBar: CustomAppBar(
-        title: product.localizedTitle(context.locale.languageCode),
-        actions: [
-          IconButton(
-            icon: Icon(Icons.share, size: ResponsiveHelper.radius(24)),
-            onPressed: () async {
-              await SharePlus.instance.share(
-                ShareParams(
-                  text: 'product_details.share_text'.tr(
-                    args: [
-                      product.localizedTitle(context.locale.languageCode),
-                      product.localizedDescription(context.locale.languageCode),
-                      product.price.toString(),
-                      "common.currency".tr(),
-                    ],
-                  ),
-                  subject: 'product_details.share_subject'.tr(),
-                ),
-              );
-            },
-          ),
-          BlocBuilder<WishlistCubit, WishlistState>(
-            builder: (context, state) {
-              final isWishlisted = context
-                  .read<WishlistCubit>()
-                  .isProductWishlisted(product.id);
-              return IconButton(
-                icon: Icon(
-                  isWishlisted ? Icons.favorite : Icons.favorite_border,
-                  color: isWishlisted ? Colors.red : null,
-                  size: ResponsiveHelper.radius(24),
-                ),
-                onPressed: () {
-                  context.read<WishlistCubit>().toggleWishlist(product);
-                },
-              );
-            },
-          ),
-        ],
-      ),
+      appBar: prodectDetailsAppbar(context),
       body: SafeArea(
         child: ProductDetailsViewBody(
           product: product,
           heroTag: heroTag ?? product.id.toString(),
         ),
       ),
+    );
+  }
+
+  CustomAppBar prodectDetailsAppbar(BuildContext context) {
+    return CustomAppBar(
+      title: product.localizedTitle(context.locale.languageCode),
+      actions: [
+        IconButton(
+          icon: Icon(Icons.share, size: ResponsiveHelper.radius(24)),
+          onPressed: () async {
+            await SharePlus.instance.share(
+              ShareParams(
+                text: 'product_details.share_text'.tr(
+                  args: [
+                    product.localizedTitle(context.locale.languageCode),
+                    product.localizedDescription(context.locale.languageCode),
+                    product.price.toString(),
+                    "common.currency".tr(),
+                  ],
+                ),
+                subject: 'product_details.share_subject'.tr(),
+              ),
+            );
+          },
+        ),
+        BlocBuilder<WishlistCubit, WishlistState>(
+          builder: (context, state) {
+            final isWishlisted = context
+                .read<WishlistCubit>()
+                .isProductWishlisted(product.id);
+            return IconButton(
+              icon: Icon(
+                isWishlisted ? Icons.favorite : Icons.favorite_border,
+                color: isWishlisted ? Colors.red : null,
+                size: ResponsiveHelper.radius(24),
+              ),
+              onPressed: () {
+                context.read<WishlistCubit>().toggleWishlist(product);
+              },
+            );
+          },
+        ),
+      ],
     );
   }
 }

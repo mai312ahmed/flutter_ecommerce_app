@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
 import 'package:flutter_ecommerce_app/features/products/domain/entities/product.dart';
 
@@ -10,6 +11,8 @@ class ProductInfoSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -19,7 +22,7 @@ class ProductInfoSection extends StatelessWidget {
             Container(
               padding: ResponsiveHelper.padding(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
+                color: theme.primaryColor.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(
                   ResponsiveHelper.radius(20),
                 ),
@@ -27,7 +30,7 @@ class ProductInfoSection extends StatelessWidget {
               child: Text(
                 product.category.tr().toUpperCase(),
                 style: TextStyle(
-                  color: Theme.of(context).primaryColor,
+                  color: theme.primaryColor,
                   fontWeight: FontWeight.bold,
                   fontSize: ResponsiveHelper.fontSize(11),
                 ),
@@ -37,7 +40,7 @@ class ProductInfoSection extends StatelessWidget {
               children: [
                 Icon(
                   Icons.star,
-                  color: Colors.amber,
+                  color: colorsExtension?.ratingActive ?? Colors.amber,
                   size: ResponsiveHelper.radius(20),
                 ),
                 SizedBox(width: ResponsiveHelper.width(4)),

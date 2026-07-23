@@ -58,7 +58,7 @@ class ProductBottomAction extends StatelessWidget {
                 onPressed: onAddToCart,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Theme.of(context).primaryColor,
-                  foregroundColor: Colors.white,
+                  foregroundColor: Theme.of(context).colorScheme.onPrimary,
                   padding: ResponsiveHelper.padding(vertical: 16),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(

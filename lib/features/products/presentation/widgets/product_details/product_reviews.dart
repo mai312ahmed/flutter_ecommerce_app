@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_ecommerce_app/features/products/domain/entities/product.dart';
 import 'package:flutter_ecommerce_app/features/products/domain/entities/review.dart';
 import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
@@ -11,6 +12,8 @@ class ProductReviews extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     final reviews = product.reviews ?? [];
 
     return Column(
@@ -33,7 +36,7 @@ class ProductReviews extends StatelessWidget {
             borderRadius: BorderRadius.circular(ResponsiveHelper.radius(16)),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.05),
+                color: (colorsExtension?.shadow ?? Colors.black).withValues(alpha: 0.05),
                 blurRadius: ResponsiveHelper.radius(10),
                 offset: Offset(0, ResponsiveHelper.height(4)),
               ),
@@ -57,7 +60,7 @@ class ProductReviews extends StatelessWidget {
                       index < product.rating.rate.round()
                           ? Icons.star
                           : Icons.star_border,
-                      color: Colors.amber,
+                      color: colorsExtension?.ratingActive ?? Colors.amber,
                       size: ResponsiveHelper.radius(20),
                     );
                   }),
@@ -103,6 +106,7 @@ class ProductReviews extends StatelessWidget {
   }
 
   Widget _buildReviewItem(BuildContext context, Review review) {
+    final colorsExtension = Theme.of(context).extension<AppColorsExtension>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -142,7 +146,7 @@ class ProductReviews extends StatelessWidget {
                           index < review.rating.round()
                               ? Icons.star
                               : Icons.star_border,
-                          color: Colors.amber,
+                          color: colorsExtension?.ratingActive ?? Colors.amber,
                           size: ResponsiveHelper.radius(14),
                         );
                       }),
