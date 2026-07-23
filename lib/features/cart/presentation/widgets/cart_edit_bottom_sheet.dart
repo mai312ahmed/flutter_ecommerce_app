@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
 import 'package:flutter_ecommerce_app/features/cart/domain/entities/cart_item.dart';
 import 'package:flutter_ecommerce_app/features/cart/presentation/cubit/cart_cubit.dart';
@@ -30,6 +31,8 @@ class _CartEditBottomSheetState extends State<CartEditBottomSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     return Container(
       padding: EdgeInsets.all(ResponsiveHelper.width(16)),
       decoration: BoxDecoration(
@@ -98,13 +101,14 @@ class _CartEditBottomSheetState extends State<CartEditBottomSheet> {
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.1),
+                            color: (colorsExtension?.shadow ?? Colors.black)
+                                .withValues(alpha: 0.1),
                             blurRadius: 5,
                             offset: const Offset(0, 2),
                           ),
                         ],
                         border: color == Colors.white
-                            ? Border.all(color: Colors.grey.shade300)
+                            ? Border.all(color: theme.dividerColor)
                             : null,
                       ),
                       child: isSelected
@@ -169,8 +173,8 @@ class _CartEditBottomSheetState extends State<CartEditBottomSheet> {
               Navigator.pop(context);
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: Theme.of(context).primaryColor,
-              foregroundColor: Colors.white,
+              backgroundColor: theme.primaryColor,
+              foregroundColor: theme.colorScheme.onPrimary,
               padding: EdgeInsets.symmetric(
                 vertical: ResponsiveHelper.height(16),
               ),

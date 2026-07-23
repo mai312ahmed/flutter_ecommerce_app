@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
 import 'package:flutter_ecommerce_app/core/widgets/custom_shimmer.dart';
 import 'package:flutter_ecommerce_app/features/cart/domain/entities/cart_item.dart';
@@ -26,6 +27,7 @@ class CartItemWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     final isDark = theme.brightness == Brightness.dark;
 
     return GestureDetector(
@@ -37,9 +39,8 @@ class CartItemWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(ResponsiveHelper.radius(16)),
           boxShadow: [
             BoxShadow(
-              color: isDark
-                  ? Colors.black26
-                  : Colors.grey.withValues(alpha: 0.08),
+              color: (colorsExtension?.shadow ?? Colors.black)
+                  .withValues(alpha: isDark ? 0.26 : 0.08),
               blurRadius: 20,
               offset: const Offset(0, 5),
               spreadRadius: 2,
@@ -191,23 +192,23 @@ class CartItemWidget extends StatelessWidget {
                               ),
                               child: Row(
                                 children: [
-                                  const Icon(
+                                  Icon(
                                     Icons.info_outline,
-                                    color: Colors.orange,
+                                    color: colorsExtension?.warning ?? Colors.orange,
                                     size: 14,
                                   ),
                                   SizedBox(width: ResponsiveHelper.width(4)),
                                   Text(
                                     'cart.low_stock'.tr(),
                                     style: TextStyle(
-                                      color: Colors.orange,
+                                      color: colorsExtension?.warning ?? Colors.orange,
                                       fontSize: ResponsiveHelper.fontSize(11),
                                     ),
                                   ),
                                   Text(
                                     ' ($stock ${"common.left".tr()})',
                                     style: TextStyle(
-                                      color: Colors.orange,
+                                      color: colorsExtension?.warning ?? Colors.orange,
                                       fontSize: ResponsiveHelper.fontSize(11),
                                     ),
                                   ),
@@ -235,7 +236,7 @@ class CartItemWidget extends StatelessWidget {
                           ),
                         ),
 
-                        _buildQuantityControl(context),
+                        _buildQuantitySelector(context),
                       ],
                     ),
                   ],
@@ -249,6 +250,7 @@ class CartItemWidget extends StatelessWidget {
   }
 
   Widget _buildCheckbox(BuildContext context) {
+    final theme = Theme.of(context);
     return GestureDetector(
       onTap: () => onSelectionChanged?.call(!item.isSelected),
       child: AnimatedContainer(
@@ -258,12 +260,12 @@ class CartItemWidget extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: item.isSelected
-              ? Theme.of(context).primaryColor
+              ? theme.primaryColor
               : Colors.transparent,
           border: Border.all(
             color: item.isSelected
-                ? Theme.of(context).primaryColor
-                : Theme.of(context).disabledColor.withValues(alpha: 0.5),
+                ? theme.primaryColor
+                : theme.disabledColor.withValues(alpha: 0.5),
             width: 2,
           ),
         ),
@@ -271,7 +273,7 @@ class CartItemWidget extends StatelessWidget {
             ? Icon(
                 Icons.check,
                 size: ResponsiveHelper.fontSize(14),
-                color: Colors.white,
+                color: theme.colorScheme.onPrimary,
               )
             : null,
       ),
@@ -308,7 +310,9 @@ class CartItemWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildQuantityControl(BuildContext context) {
+  Widget _buildQuantitySelector(BuildContext context) {
+    final colorsExtension = Theme.of(context).extension<AppColorsExtension>();
+    final theme = Theme.of(context);
     int? maxStock;
     if (item.product.colorStock != null) {
       if (item.color != null && item.size != null) {
@@ -323,10 +327,10 @@ class CartItemWidget extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: Theme.of(context).dividerColor.withValues(alpha: 0.08),
+        color: theme.dividerColor.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(ResponsiveHelper.radius(24)),
         border: Border.all(
-          color: Theme.of(context).dividerColor.withValues(alpha: 0.1),
+          color: theme.dividerColor.withValues(alpha: 0.1),
         ),
       ),
       padding: EdgeInsets.symmetric(
@@ -355,7 +359,7 @@ class CartItemWidget extends StatelessWidget {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text('cart.max_stock_reached'.tr()),
-                  backgroundColor: Colors.orange,
+                  backgroundColor: colorsExtension?.warning ?? Colors.orange,
                 ),
               );
             }

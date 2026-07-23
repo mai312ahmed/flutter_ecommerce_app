@@ -58,7 +58,7 @@ class _CartViewState extends State<CartView> {
                       ? state.errorMessage
                       : 'errors.general_error'.tr(),
                 ),
-                backgroundColor: Colors.red,
+                backgroundColor: Theme.of(context).colorScheme.error,
               ),
             );
           }
@@ -91,7 +91,9 @@ class _CartViewState extends State<CartView> {
               Navigator.pop(ctx);
               context.read<CartCubit>().clearCart();
             },
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(context).colorScheme.error,
+            ),
             child: Text('cart.clear'.tr()),
           ),
         ],

@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
 import 'package:flutter_ecommerce_app/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:flutter_ecommerce_app/features/coupons/domain/entities/coupon.dart';
@@ -23,6 +24,8 @@ class _CartSummaryWidgetState extends State<CartSummaryWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     final state = widget.state;
     final hasSelectedItems = state.items.any((item) => item.isSelected);
     final shippingCost = state.shippingCost;
@@ -80,13 +83,13 @@ class _CartSummaryWidgetState extends State<CartSummaryWidget> {
                         }
                       }(),
                       '- ${"common.currency".tr()} ${(state.subtotalAmount - (state.totalAmount - shippingCost)).toStringAsFixed(2)}',
-                      color: Colors.green,
+                      color: colorsExtension?.success ?? Colors.green,
                     ),
                   _buildSummaryRow(
                     context,
                     'shipping'.tr(),
                     shippingText,
-                    color: shippingCost == 0 ? Colors.green : null,
+                    color: shippingCost == 0 ? (colorsExtension?.success ?? Colors.green) : null,
                   ),
                   Divider(height: ResponsiveHelper.height(12)),
                 ],
@@ -196,11 +199,9 @@ class _CartSummaryWidgetState extends State<CartSummaryWidget> {
                               ? widget.onCheckout
                               : null,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Theme.of(context).primaryColor,
-                            disabledBackgroundColor: Theme.of(
-                              context,
-                            ).disabledColor,
-                            foregroundColor: Colors.white,
+                            backgroundColor: theme.primaryColor,
+                            disabledBackgroundColor: theme.disabledColor,
+                            foregroundColor: theme.colorScheme.onPrimary,
                             padding: ResponsiveHelper.padding(vertical: 14),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(
@@ -229,9 +230,7 @@ class _CartSummaryWidgetState extends State<CartSummaryWidget> {
                               vertical: 4,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(
-                                0xFF66BB6A,
-                              ), // Lighter Green (shade 400)
+                              color: colorsExtension?.success ?? const Color(0xFF66BB6A),
                               borderRadius: BorderRadius.only(
                                 topLeft: Radius.circular(
                                   ResponsiveHelper.radius(12),
@@ -245,7 +244,8 @@ class _CartSummaryWidgetState extends State<CartSummaryWidget> {
                               ),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.1),
+                                  color: (colorsExtension?.shadow ?? Colors.black)
+                                      .withValues(alpha: 0.1),
                                   blurRadius: ResponsiveHelper.width(4),
                                   offset: Offset(0, ResponsiveHelper.height(2)),
                                 ),
@@ -256,14 +256,14 @@ class _CartSummaryWidgetState extends State<CartSummaryWidget> {
                               children: [
                                 Icon(
                                   Icons.local_shipping,
-                                  color: Colors.white,
+                                  color: theme.colorScheme.onPrimary,
                                   size: ResponsiveHelper.fontSize(14),
                                 ),
                                 SizedBox(width: ResponsiveHelper.width(4)),
                                 Text(
                                   'cart.free'.tr(),
                                   style: TextStyle(
-                                    color: Colors.white,
+                                    color: theme.colorScheme.onPrimary,
                                     fontWeight: FontWeight.bold,
                                     fontSize: ResponsiveHelper.fontSize(11),
                                   ),

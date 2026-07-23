@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/core/di/injection.dart';
 import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
@@ -21,6 +22,8 @@ class CartViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     return MultiBlocListener(
       listeners: [
         BlocListener<CartCubit, CartState>(
@@ -33,7 +36,7 @@ class CartViewBody extends StatelessWidget {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(state.couponValidationMessage!.tr()),
-                  backgroundColor: Colors.orange,
+                  backgroundColor: colorsExtension?.warning ?? Colors.orange,
                 ),
               );
             }
@@ -115,18 +118,18 @@ class CartViewBody extends StatelessWidget {
                           bottom: ResponsiveHelper.height(16),
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.red.withValues(alpha: 0.1),
+                          color: theme.colorScheme.error.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(
                             ResponsiveHelper.radius(16),
                           ),
                         ),
-                        alignment: Alignment.centerRight,
-                        padding: EdgeInsets.only(
-                          right: ResponsiveHelper.width(24),
+                        alignment: AlignmentDirectional.centerEnd,
+                        padding: EdgeInsetsDirectional.only(
+                          end: ResponsiveHelper.width(24),
                         ),
                         child: Icon(
                           Icons.delete_outline_rounded,
-                          color: Colors.red,
+                          color: theme.colorScheme.error,
                           size: ResponsiveHelper.fontSize(28),
                         ),
                       ),
@@ -170,6 +173,7 @@ class CartViewBody extends StatelessWidget {
   }
 
   void _handleDecrement(BuildContext context, CartItem item) {
+    final theme = Theme.of(context);
     if (item.quantity > 1) {
       context.read<CartCubit>().updateQuantity(item, item.quantity - 1);
     } else {
@@ -191,7 +195,9 @@ class CartViewBody extends StatelessWidget {
                 Navigator.pop(ctx);
                 context.read<CartCubit>().removeFromCart(item);
               },
-              style: TextButton.styleFrom(foregroundColor: Colors.red),
+               style: TextButton.styleFrom(
+                foregroundColor: theme.colorScheme.error,
+              ),
               child: Text('cart.clear'.tr()),
             ),
           ],
