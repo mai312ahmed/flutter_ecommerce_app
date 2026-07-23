@@ -8,6 +8,8 @@ import 'package:flutter_ecommerce_app/features/wallet/presentation/cubit/wallet_
 import 'package:flutter_ecommerce_app/features/coupons/presentation/cubit/coupon_cubit.dart';
 import 'package:flutter_ecommerce_app/features/profile/presentation/cubit/profile_cubit.dart';
 import '../widgets/profile_view_body.dart';
+import '../widgets/profile_seed_button.dart';
+import '../widgets/profile_token_button.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -30,6 +32,10 @@ class ProfilePage extends StatelessWidget {
           title: Text('profile.title'.tr()),
           centerTitle: true,
           elevation: 0,
+          actions: const [
+            ProfileSeedButton(),
+            ProfileTokenButton(),
+          ],
         ),
         body: const ProfileView(),
       ),

@@ -8,6 +8,7 @@ class ProfileEditButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return SizedBox(
       width: ResponsiveHelper.width(160),
       child: Material(
@@ -17,7 +18,7 @@ class ProfileEditButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(ResponsiveHelper.radius(30)),
           child: Ink(
             decoration: BoxDecoration(
-              color: Colors.black,
+              color: theme.primaryColor,
               borderRadius: BorderRadius.circular(ResponsiveHelper.radius(30)),
             ),
             child: Container(
@@ -30,7 +31,7 @@ class ProfileEditButton extends StatelessWidget {
                 style: TextStyle(
                   fontSize: ResponsiveHelper.fontSize(14),
                   fontWeight: FontWeight.w600,
-                  color: Colors.white,
+                  color: theme.colorScheme.onPrimary,
                 ),
               ),
             ),

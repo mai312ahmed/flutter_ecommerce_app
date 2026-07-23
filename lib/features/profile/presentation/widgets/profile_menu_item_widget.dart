@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
 import '../../../../core/bloc/app_bloc.dart';
 import '../../../../core/bloc/app_event.dart';
@@ -14,6 +15,7 @@ class ProfileMenuItemWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     final isDark = theme.brightness == Brightness.dark;
 
     return Container(
@@ -26,7 +28,8 @@ class ProfileMenuItemWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(ResponsiveHelper.radius(16)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.04),
+            color: (colorsExtension?.shadow ?? Colors.black)
+                .withValues(alpha: isDark ? 0.2 : 0.04),
             blurRadius: ResponsiveHelper.radius(15),
             offset: Offset(0, ResponsiveHelper.height(4)),
           ),
@@ -48,7 +51,7 @@ class ProfileMenuItemWidget extends StatelessWidget {
                   padding: ResponsiveHelper.padding(all: 10),
                   decoration: BoxDecoration(
                     color: item.isDestructive
-                        ? Colors.red.withValues(alpha: 0.1)
+                        ? theme.colorScheme.error.withValues(alpha: 0.1)
                         : theme.primaryColor.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(
                       ResponsiveHelper.radius(12),
@@ -56,24 +59,24 @@ class ProfileMenuItemWidget extends StatelessWidget {
                   ),
                   child: Icon(
                     item.icon,
-                    color: item.isDestructive ? Colors.red : theme.primaryColor,
+                    color: item.isDestructive ? theme.colorScheme.error : theme.primaryColor,
                     size: ResponsiveHelper.radius(22),
                   ),
                 ),
-                SizedBox(width: ResponsiveHelper.width(16)),
+              SizedBox(width: ResponsiveHelper.width(16)),
 
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        item.title.tr(),
-                        style: theme.textTheme.bodyLarge?.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: item.isDestructive ? Colors.red : null,
-                        ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      item.title.tr(),
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: item.isDestructive ? theme.colorScheme.error : null,
                       ),
+                    ),
                       if (item.subtitle != null) ...[
                         SizedBox(height: ResponsiveHelper.height(2)),
                         Text(

@@ -26,7 +26,7 @@ class ProfileInfoWidget extends StatelessWidget {
               user?.email ?? '',
               style: TextStyle(
                 fontSize: ResponsiveHelper.fontSize(14),
-                color: Colors.grey,
+                color: Theme.of(context).hintColor,
               ),
             ),
           ],

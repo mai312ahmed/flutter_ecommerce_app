@@ -7,6 +7,7 @@ import 'package:flutter_ecommerce_app/features/wallet/presentation/cubit/wallet_
 import 'package:flutter_ecommerce_app/features/wallet/presentation/cubit/wallet_state.dart';
 import 'package:flutter_ecommerce_app/features/coupons/presentation/cubit/coupon_cubit.dart';
 import 'package:flutter_ecommerce_app/core/theme/app_colors.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 
 enum ProfileMenuActionType { navigation, logout }
 
@@ -42,10 +43,13 @@ final List<ProfileMenuItem> profileMenuItems = [
     route: AppRouter.wallet,
     trailingBuilder: (context) => BlocBuilder<WalletCubit, WalletState>(
       builder: (context, state) {
+        final theme = Theme.of(context);
+        final colorsExtension = theme.extension<AppColorsExtension>();
+        final successColor = colorsExtension?.success ?? AppColors.success;
         return Container(
           padding: ResponsiveHelper.padding(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(
-            color: AppColors.success.withValues(alpha: 0.1),
+            color: successColor.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(ResponsiveHelper.radius(20)),
           ),
           child: Text(
@@ -53,7 +57,7 @@ final List<ProfileMenuItem> profileMenuItems = [
             style: TextStyle(
               fontSize: ResponsiveHelper.fontSize(12),
               fontWeight: FontWeight.bold,
-              color: AppColors.success,
+              color: successColor,
             ),
           ),
         );
@@ -67,10 +71,11 @@ final List<ProfileMenuItem> profileMenuItems = [
     trailingBuilder: (context) => BlocBuilder<CouponCubit, CouponState>(
       builder: (context, state) {
         if (state.coupons.isEmpty) return const SizedBox.shrink();
+        final theme = Theme.of(context);
         return Container(
           padding: ResponsiveHelper.padding(horizontal: 8, vertical: 2),
           decoration: BoxDecoration(
-            color: Theme.of(context).primaryColor,
+            color: theme.primaryColor,
             borderRadius: BorderRadius.circular(ResponsiveHelper.radius(10)),
           ),
           child: Text(
@@ -78,7 +83,7 @@ final List<ProfileMenuItem> profileMenuItems = [
             style: TextStyle(
               fontSize: ResponsiveHelper.fontSize(10),
               fontWeight: FontWeight.bold,
-              color: Colors.white,
+              color: theme.colorScheme.onPrimary,
             ),
           ),
         );

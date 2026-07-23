@@ -10,17 +10,18 @@ class ProfileTokenButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return IconButton(
       onPressed: () => _handleCopyToken(context),
       icon: Container(
         padding: ResponsiveHelper.padding(all: 10),
         decoration: BoxDecoration(
-          color: Colors.blue.withValues(alpha: 0.1),
+          color: theme.primaryColor.withValues(alpha: 0.1),
           shape: BoxShape.circle,
         ),
         child: Icon(
           Icons.notifications_active_outlined,
-          color: Colors.blue,
+          color: theme.primaryColor,
           size: ResponsiveHelper.radius(20),
         ),
       ),
