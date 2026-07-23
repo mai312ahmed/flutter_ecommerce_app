@@ -16,7 +16,7 @@ class WalletCardBalanceDisplay extends StatelessWidget {
         Text(
           '${'common.currency'.tr()} ',
           style: TextStyle(
-            color: Colors.white.withValues(alpha: 0.7),
+            color: Theme.of(context).colorScheme.onPrimary.withValues(alpha: 0.7),
             fontSize: ResponsiveHelper.fontSize(20),
             fontWeight: FontWeight.w400,
           ),
@@ -24,7 +24,7 @@ class WalletCardBalanceDisplay extends StatelessWidget {
         Text(
           balance.toStringAsFixed(2),
           style: TextStyle(
-            color: Colors.white,
+            color: Theme.of(context).colorScheme.onPrimary,
             fontSize: ResponsiveHelper.fontSize(38),
             fontWeight: FontWeight.bold,
             letterSpacing: 1.2,

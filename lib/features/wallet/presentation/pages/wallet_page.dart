@@ -49,7 +49,7 @@ class WalletPage extends StatelessWidget {
                 ),
               ),
               backgroundColor: Theme.of(context).primaryColor,
-              foregroundColor: Colors.white,
+              foregroundColor: Theme.of(context).colorScheme.onPrimary,
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(ResponsiveHelper.radius(16)),

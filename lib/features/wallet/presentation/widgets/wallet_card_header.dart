@@ -13,7 +13,7 @@ class WalletCardHeader extends StatelessWidget {
         Text(
           'wallet.total_balance'.tr(),
           style: TextStyle(
-            color: Colors.white.withValues(alpha: 0.8),
+            color: Theme.of(context).colorScheme.onPrimary.withValues(alpha: 0.8),
             fontSize: ResponsiveHelper.fontSize(16),
             fontWeight: FontWeight.w500,
             letterSpacing: 0.5,
@@ -21,7 +21,7 @@ class WalletCardHeader extends StatelessWidget {
         ),
         Icon(
           Icons.contactless_outlined,
-          color: Colors.white.withValues(alpha: 0.8),
+          color: Theme.of(context).colorScheme.onPrimary.withValues(alpha: 0.8),
           size: ResponsiveHelper.radius(24),
         ),
       ],

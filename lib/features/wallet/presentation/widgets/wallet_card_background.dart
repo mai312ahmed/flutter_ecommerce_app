@@ -32,31 +32,31 @@ class WalletCardBackground extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          Positioned(
-            right: -ResponsiveHelper.width(20),
+          PositionedDirectional(
+            end: -ResponsiveHelper.width(20),
             top: -ResponsiveHelper.height(20),
             child: Opacity(
               opacity: 0.1,
               child: Container(
                 width: ResponsiveHelper.width(150),
                 height: ResponsiveHelper.width(150),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.onPrimary,
                   shape: BoxShape.circle,
                 ),
               ),
             ),
           ),
-          Positioned(
-            left: ResponsiveHelper.width(40),
+          PositionedDirectional(
+            start: ResponsiveHelper.width(40),
             bottom: -ResponsiveHelper.height(30),
             child: Opacity(
               opacity: 0.05,
               child: Container(
                 width: ResponsiveHelper.width(100),
                 height: ResponsiveHelper.width(100),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.onPrimary,
                   shape: BoxShape.circle,
                 ),
               ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/theme/app_colors_extension.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../domain/entities/wallet_transaction.dart';
 import 'transaction_icon.dart';
@@ -12,25 +13,29 @@ class WalletTransactionItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     final isDeposit =
         transaction.type == TransactionType.deposit ||
         transaction.type == TransactionType.refund;
-    final color = isDeposit ? const Color(0xFF4CAF50) : const Color(0xFFF44336);
+    final color = isDeposit 
+        ? (colorsExtension?.success ?? const Color(0xFF4CAF50)) 
+        : theme.colorScheme.error;
     final prefix = isDeposit ? '+' : '-';
 
     return Container(
       margin: ResponsiveHelper.padding(vertical: 4),
       padding: ResponsiveHelper.padding(all: 12),
       decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
+        color: theme.cardColor,
         borderRadius: BorderRadius.circular(ResponsiveHelper.radius(16)),
         border: Border.all(
-          color: Theme.of(context).dividerColor.withValues(alpha: 0.05),
+          color: theme.dividerColor.withValues(alpha: 0.05),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
+            color: (colorsExtension?.shadow ?? Colors.black).withValues(alpha: 0.03),
             blurRadius: ResponsiveHelper.radius(8),
             offset: Offset(0, ResponsiveHelper.height(4)),
           ),

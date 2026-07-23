@@ -59,7 +59,7 @@ class WalletErrorWidget extends StatelessWidget {
               icon: Icon(
                 Icons.refresh_rounded,
                 size: ResponsiveHelper.radius(20),
-                color: Colors.white,
+                color: theme.colorScheme.onPrimary,
               ),
               onPressed: () => context.read<WalletCubit>().loadWalletData(),
             ),
