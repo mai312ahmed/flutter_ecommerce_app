@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'app_colors.dart';
+import 'app_colors_extension.dart';
 import 'app_text_styles.dart';
 
 import '../utils/responsive_helper.dart';
@@ -11,6 +12,19 @@ class AppTheme {
   static ThemeData lightTheme(String lang) => ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
+
+    extensions: const [
+      AppColorsExtension(
+        primaryGradient: AppColors.primaryGradient,
+        ratingActive: AppColors.ratingActive,
+        ratingInactive: AppColors.ratingInactive,
+        success: AppColors.success,
+        warning: AppColors.warning,
+        info: AppColors.info,
+        shadow: AppColors.shadow,
+        divider: AppColors.divider,
+      ),
+    ],
 
     colorScheme: const ColorScheme.light(
       primary: AppColors.primaryPurple,
@@ -180,6 +194,19 @@ class AppTheme {
   static ThemeData darkTheme(String lang) => ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,
+
+    extensions: const [
+      AppColorsExtension(
+        primaryGradient: AppColors.primaryGradient,
+        ratingActive: AppColors.ratingActive,
+        ratingInactive: AppColors.ratingInactive,
+        success: AppColors.success,
+        warning: AppColors.warning,
+        info: AppColors.info,
+        shadow: Colors.black38,
+        divider: AppColors.darkCard,
+      ),
+    ],
 
     colorScheme: const ColorScheme.dark(
       primary: AppColors.primaryPurple,
