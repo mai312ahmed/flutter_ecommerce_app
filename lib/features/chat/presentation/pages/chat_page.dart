@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/core/di/injection.dart';
 import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
@@ -146,6 +147,8 @@ class _ChatPageState extends State<ChatPage> {
 
   Widget _buildChatBubble(ChatMessage message, int index) {
     final bool isMe = message.isMe;
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     return Align(
       alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
       child: Container(
@@ -158,8 +161,8 @@ class _ChatPageState extends State<ChatPage> {
         ),
         decoration: BoxDecoration(
           color: isMe
-              ? Theme.of(context).primaryColor
-              : Theme.of(context).cardColor,
+              ? theme.primaryColor
+              : theme.cardColor,
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(ResponsiveHelper.radius(24)),
             topRight: Radius.circular(ResponsiveHelper.radius(24)),
@@ -172,7 +175,7 @@ class _ChatPageState extends State<ChatPage> {
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.03),
+              color: (colorsExtension?.shadow ?? Colors.black).withValues(alpha: 0.03),
               blurRadius: 5,
               offset: const Offset(0, 2),
             ),
@@ -187,8 +190,8 @@ class _ChatPageState extends State<ChatPage> {
               message.text,
               style: TextStyle(
                 color: isMe
-                    ? Colors.white
-                    : Theme.of(context).textTheme.bodyLarge?.color,
+                    ? theme.colorScheme.onPrimary
+                    : theme.textTheme.bodyLarge?.color,
                 fontSize: ResponsiveHelper.fontSize(14),
                 height: 1.4,
               ),
@@ -200,7 +203,7 @@ class _ChatPageState extends State<ChatPage> {
                 context.locale.languageCode,
               ).format(message.createdAt),
               style: TextStyle(
-                color: isMe ? Colors.white70 : Theme.of(context).hintColor,
+                color: isMe ? theme.colorScheme.onPrimary.withValues(alpha: 0.7) : theme.hintColor,
                 fontSize: ResponsiveHelper.fontSize(10),
               ),
             ),
@@ -211,6 +214,8 @@ class _ChatPageState extends State<ChatPage> {
   }
 
   Widget _buildMessageInput(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     return Container(
       padding: EdgeInsets.only(
         left: ResponsiveHelper.width(16),
@@ -222,16 +227,16 @@ class _ChatPageState extends State<ChatPage> {
             : ResponsiveHelper.height(20),
       ),
       decoration: BoxDecoration(
-        color: Theme.of(context).scaffoldBackgroundColor,
+        color: theme.scaffoldBackgroundColor,
       ),
       child: Container(
         height: ResponsiveHelper.height(52),
         decoration: ShapeDecoration(
-          color: Theme.of(context).cardColor,
+          color: theme.cardColor,
           shape: const StadiumBorder(),
           shadows: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
+              color: (colorsExtension?.shadow ?? Colors.black).withValues(alpha: 0.05),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -245,14 +250,14 @@ class _ChatPageState extends State<ChatPage> {
                 controller: _messageController,
                 style: TextStyle(
                   fontSize: ResponsiveHelper.fontSize(14),
-                  color: Theme.of(context).textTheme.bodyLarge?.color,
+                  color: theme.textTheme.bodyLarge?.color,
                 ),
                 decoration: InputDecoration(
                   hintText: 'help_center.type_placeholder'.tr(),
                   border: InputBorder.none,
                   isDense: true,
                   hintStyle: TextStyle(
-                    color: Theme.of(context).hintColor.withValues(alpha: 0.5),
+                    color: theme.hintColor.withValues(alpha: 0.5),
                   ),
                 ),
                 onSubmitted: (text) => _handleSend(context),
@@ -265,13 +270,13 @@ class _ChatPageState extends State<ChatPage> {
                 child: Container(
                   width: ResponsiveHelper.radius(44),
                   height: ResponsiveHelper.radius(44),
-                  decoration: const BoxDecoration(
-                    color: Color(0xFF9181F2),
+                  decoration: BoxDecoration(
+                    color: theme.primaryColor,
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
                     Icons.send_rounded,
-                    color: Colors.white,
+                    color: theme.colorScheme.onPrimary,
                     size: ResponsiveHelper.radius(20),
                   ),
                 ),

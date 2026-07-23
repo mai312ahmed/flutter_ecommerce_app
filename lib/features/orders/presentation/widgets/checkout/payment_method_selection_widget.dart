@@ -91,7 +91,7 @@ class PaymentMethodSelectionWidget extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: isSelected ? theme.primaryColor : Colors.grey,
+                  color: isSelected ? theme.primaryColor : theme.hintColor,
                   width: 2,
                 ),
               ),
@@ -112,7 +112,7 @@ class PaymentMethodSelectionWidget extends StatelessWidget {
 
             Icon(
               icon,
-              color: isSelected ? theme.primaryColor : Colors.grey[600],
+              color: isSelected ? theme.primaryColor : theme.hintColor,
               size: ResponsiveHelper.width(28),
             ),
             SizedBox(width: ResponsiveHelper.width(12)),
@@ -126,7 +126,7 @@ class PaymentMethodSelectionWidget extends StatelessWidget {
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: ResponsiveHelper.fontSize(16),
-                      color: isSelected ? theme.primaryColor : Colors.black,
+                      color: isSelected ? theme.primaryColor : theme.textTheme.bodyLarge?.color,
                     ),
                   ),
                   SizedBox(height: ResponsiveHelper.height(4)),
@@ -134,7 +134,7 @@ class PaymentMethodSelectionWidget extends StatelessWidget {
                     subtitle,
                     style: TextStyle(
                       fontSize: ResponsiveHelper.fontSize(12),
-                      color: Colors.grey[600],
+                      color: theme.hintColor,
                     ),
                   ),
                 ],

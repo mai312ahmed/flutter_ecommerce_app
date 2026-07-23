@@ -1,4 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../../core/utils/responsive_helper.dart';
@@ -33,10 +33,18 @@ class CategorySidebarItem extends StatelessWidget {
           color: isSelected ? Theme.of(context).cardColor : Colors.transparent,
           border: isSelected
               ? Border(
-                  left: BorderSide(
-                    color: Theme.of(context).primaryColor,
-                    width: ResponsiveHelper.width(4, min: 3),
-                  ),
+                  left: Directionality.of(context) == TextDirection.ltr
+                      ? BorderSide(
+                          color: Theme.of(context).primaryColor,
+                          width: ResponsiveHelper.width(4, min: 3),
+                        )
+                      : BorderSide.none,
+                  right: Directionality.of(context) == TextDirection.rtl
+                      ? BorderSide(
+                          color: Theme.of(context).primaryColor,
+                          width: ResponsiveHelper.width(4, min: 3),
+                        )
+                      : BorderSide.none,
                 )
               : null,
         ),

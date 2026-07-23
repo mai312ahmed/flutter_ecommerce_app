@@ -94,7 +94,7 @@ class _MainControlViewState extends State<MainControlView> {
                 backgroundColor: Theme.of(context).colorScheme.primary,
                 child: Icon(
                   Icons.shopping_cart,
-                  color: Colors.white,
+                  color: Theme.of(context).colorScheme.onPrimary,
                   size: ResponsiveHelper.radius(28),
                 ),
               ),

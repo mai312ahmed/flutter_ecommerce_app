@@ -20,7 +20,12 @@ class CategoriesSidebar extends StatelessWidget {
       decoration: BoxDecoration(
         color: Theme.of(context).scaffoldBackgroundColor,
         border: Border(
-          right: BorderSide(color: Theme.of(context).dividerColor, width: 1),
+          right: Directionality.of(context) == TextDirection.ltr
+              ? BorderSide(color: Theme.of(context).dividerColor, width: 1)
+              : BorderSide.none,
+          left: Directionality.of(context) == TextDirection.rtl
+              ? BorderSide(color: Theme.of(context).dividerColor, width: 1)
+              : BorderSide.none,
         ),
       ),
       child: ListView.separated(

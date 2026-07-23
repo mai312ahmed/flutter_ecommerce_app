@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
 
 class CategorySelector extends StatelessWidget {
@@ -16,6 +17,8 @@ class CategorySelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     return Container(
       height: ResponsiveHelper.height(60),
       padding: ResponsiveHelper.padding(vertical: 10),
@@ -23,7 +26,8 @@ class CategorySelector extends StatelessWidget {
         color: Theme.of(context).scaffoldBackgroundColor,
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.05),
+            color: (colorsExtension?.shadow ?? Colors.black)
+                .withValues(alpha: 0.05),
             blurRadius: 4,
             offset: const Offset(0, 2),
           ),
@@ -46,7 +50,7 @@ class CategorySelector extends StatelessWidget {
             label: Text(name.tr()),
             labelStyle: TextStyle(
               color: isSelected
-                  ? Colors.white
+                  ? theme.colorScheme.onPrimary
                   : Theme.of(context).textTheme.bodyLarge?.color,
               fontSize: ResponsiveHelper.fontSize(13),
               fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
@@ -59,7 +63,7 @@ class CategorySelector extends StatelessWidget {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(ResponsiveHelper.radius(20)),
               side: BorderSide(
-                color: isSelected ? Colors.transparent : Colors.grey[300]!,
+                color: isSelected ? Colors.transparent : theme.dividerColor,
                 width: 1,
               ),
             ),

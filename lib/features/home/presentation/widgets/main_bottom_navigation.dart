@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
 import 'package:flutter_ecommerce_app/features/home/data/static_menu.dart';
 import 'package:flutter_ecommerce_app/features/home/presentation/widgets/bottom_nav_item.dart';
@@ -10,6 +11,7 @@ class MainBottomNavigation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorsExtension = Theme.of(context).extension<AppColorsExtension>();
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.vertical(
@@ -17,7 +19,8 @@ class MainBottomNavigation extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.1),
+            color: (colorsExtension?.shadow ?? Colors.black)
+                .withValues(alpha: 0.1),
             blurRadius: ResponsiveHelper.radius(10),
             offset: Offset(0, -ResponsiveHelper.height(5)),
           ),

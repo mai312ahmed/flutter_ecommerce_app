@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
 import 'package:flutter_ecommerce_app/core/widgets/custom_shimmer.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -62,6 +63,8 @@ class _HomeBannersState extends State<HomeBanners> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     double screenWidth = MediaQuery.of(context).size.width;
 
     double horizontalMargin = ResponsiveHelper.width(16) * 2;
@@ -180,7 +183,8 @@ class _HomeBannersState extends State<HomeBanners> {
                                 ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.black.withValues(alpha: 0.2),
+                                    color: (colorsExtension?.shadow ?? Colors.black)
+                                        .withValues(alpha: 0.2),
                                     blurRadius: ResponsiveHelper.radius(10),
                                     offset: Offset(
                                       0,
@@ -205,11 +209,11 @@ class _HomeBannersState extends State<HomeBanners> {
                                           ),
                                       errorWidget: (context, url, error) {
                                         return Container(
-                                          color: Colors.grey[300],
+                                          color: theme.colorScheme.surfaceContainer,
                                           child: Center(
                                             child: Icon(
                                               Icons.broken_image,
-                                              color: Colors.grey,
+                                              color: theme.colorScheme.onSurfaceVariant,
                                               size: ResponsiveHelper.radius(40),
                                             ),
                                           ),

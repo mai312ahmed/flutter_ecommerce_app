@@ -28,7 +28,7 @@ class PlaceOrderButton extends StatelessWidget {
             style: ElevatedButton.styleFrom(
               padding: ResponsiveHelper.padding(vertical: 16),
               backgroundColor: Theme.of(context).primaryColor,
-              foregroundColor: Colors.white,
+              foregroundColor: Theme.of(context).colorScheme.onPrimary,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(
                   ResponsiveHelper.radius(12),
@@ -39,8 +39,8 @@ class PlaceOrderButton extends StatelessWidget {
                 ? SizedBox(
                     height: ResponsiveHelper.height(20),
                     width: ResponsiveHelper.width(20),
-                    child: const CircularProgressIndicator(
-                      color: Colors.white,
+                    child: CircularProgressIndicator(
+                      color: Theme.of(context).colorScheme.onPrimary,
                       strokeWidth: 2,
                     ),
                   )

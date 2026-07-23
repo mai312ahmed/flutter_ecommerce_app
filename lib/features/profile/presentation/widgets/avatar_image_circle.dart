@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/bloc/app_bloc.dart';
 import '../../../../core/bloc/app_event.dart';
+import '../../../../core/theme/app_colors_extension.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../cubit/profile_cubit.dart';
 
@@ -22,6 +23,7 @@ class AvatarImageCircle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     final size = ResponsiveHelper.radius(120);
 
     return BlocConsumer<ProfileCubit, ProfileState>(
@@ -47,7 +49,7 @@ class AvatarImageCircle extends StatelessWidget {
                   border: Border.all(color: theme.cardColor, width: 4),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.1),
+                      color: (colorsExtension?.shadow ?? Colors.black).withValues(alpha: 0.1),
                       blurRadius: ResponsiveHelper.radius(20),
                       offset: const Offset(0, 10),
                     ),
@@ -57,12 +59,12 @@ class AvatarImageCircle extends StatelessWidget {
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      _buildImage(),
+                      _buildImage(context),
                       if (profileState.status == ProfileStatus.updatingImage) ...[
-                        Container(color: Colors.black.withValues(alpha: 0.3)),
-                        const Positioned.fill(
+                        Container(color: (colorsExtension?.shadow ?? Colors.black).withValues(alpha: 0.3)),
+                        Positioned.fill(
                           child: CircularProgressIndicator(
-                            color: Colors.white,
+                            color: theme.colorScheme.onPrimary,
                             strokeWidth: 3,
                           ),
                         ),
@@ -72,9 +74,9 @@ class AvatarImageCircle extends StatelessWidget {
                 ),
               ),
               if (showEditButton)
-                Positioned(
+                PositionedDirectional(
                   bottom: size * 0.05,
-                  right: size * 0.05,
+                  end: size * 0.05,
                   child: Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
@@ -83,7 +85,7 @@ class AvatarImageCircle extends StatelessWidget {
                       border: Border.all(color: theme.cardColor, width: 3),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.1),
+                          color: (colorsExtension?.shadow ?? Colors.black).withValues(alpha: 0.1),
                           blurRadius: 8,
                           offset: const Offset(0, 4),
                         ),
@@ -91,7 +93,7 @@ class AvatarImageCircle extends StatelessWidget {
                     ),
                     child: Icon(
                       Icons.camera_alt_rounded,
-                      color: Colors.white,
+                      color: theme.colorScheme.onPrimary,
                       size: ResponsiveHelper.radius(18),
                     ),
                   ),
@@ -103,27 +105,28 @@ class AvatarImageCircle extends StatelessWidget {
     );
   }
 
-  Widget _buildImage() {
+  Widget _buildImage(BuildContext context) {
     final path = imagePath;
     if (path != null && path.startsWith('http')) {
       return CachedNetworkImage(
         imageUrl: path,
         fit: BoxFit.cover,
-        errorWidget: (context, url, error) => _buildPlaceholder(),
+        errorWidget: (context, url, error) => _buildPlaceholder(context),
       );
     } else if (path != null && File(path).existsSync()) {
       return Image.file(File(path), fit: BoxFit.cover);
     }
-    return _buildPlaceholder();
+    return _buildPlaceholder(context);
   }
 
-  Widget _buildPlaceholder() {
+  Widget _buildPlaceholder(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
-      color: Colors.grey.shade200,
+      color: theme.dividerColor.withValues(alpha: 0.2),
       child: Icon(
         Icons.person_rounded,
         size: ResponsiveHelper.radius(60),
-        color: Colors.grey.shade400,
+        color: theme.hintColor,
       ),
     );
   }

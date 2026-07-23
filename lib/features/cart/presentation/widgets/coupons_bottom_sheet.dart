@@ -227,7 +227,7 @@ class _CouponsBottomSheetState extends State<CouponsBottomSheet> {
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: Theme.of(context).primaryColor,
-              foregroundColor: Colors.white,
+              foregroundColor: Theme.of(context).colorScheme.onPrimary,
               visualDensity: VisualDensity.compact,
               padding: EdgeInsets.symmetric(
                 horizontal: ResponsiveHelper.width(16),

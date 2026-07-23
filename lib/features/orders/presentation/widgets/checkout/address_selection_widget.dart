@@ -15,12 +15,13 @@ class AddressSelectionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'checkout.shipping_address'.tr(),
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+          style: theme.textTheme.titleLarge?.copyWith(
             fontSize: ResponsiveHelper.fontSize(18),
             fontWeight: FontWeight.bold,
           ),
@@ -53,7 +54,7 @@ class AddressSelectionWidget extends StatelessWidget {
           Container(
             padding: ResponsiveHelper.padding(all: 16),
             decoration: BoxDecoration(
-              border: Border.all(color: Colors.grey[300]!),
+              border: Border.all(color: theme.dividerColor),
               borderRadius: BorderRadius.circular(ResponsiveHelper.radius(12)),
             ),
             child: Column(
@@ -71,17 +72,7 @@ class AddressSelectionWidget extends StatelessWidget {
                     ),
                     TextButton(
                       onPressed: onSelectAddress,
-                      style: TextButton.styleFrom(
-                        padding: EdgeInsets.zero,
-                        minimumSize: Size(0, 0),
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      ),
-                      child: Text(
-                        'common.change'.tr(),
-                        style: TextStyle(
-                          fontSize: ResponsiveHelper.fontSize(14),
-                        ),
-                      ),
+                      child: Text('address.change'.tr()),
                     ),
                   ],
                 ),
@@ -93,14 +84,14 @@ class AddressSelectionWidget extends StatelessWidget {
                 Text(
                   '${selectedAddress!.city}, ${selectedAddress!.street}',
                   style: TextStyle(
-                    color: Colors.grey[600],
+                    color: theme.hintColor,
                     fontSize: ResponsiveHelper.fontSize(14),
                   ),
                 ),
                 Text(
                   selectedAddress!.phone,
                   style: TextStyle(
-                    color: Colors.grey[600],
+                    color: theme.hintColor,
                     fontSize: ResponsiveHelper.fontSize(14),
                   ),
                 ),

@@ -44,7 +44,7 @@ class CouponInfo extends StatelessWidget {
               '${'coupons.expires'.tr()}: ${DateFormat.yMMMd().format(expiryDate!)}',
               style: TextStyle(
                 fontSize: ResponsiveHelper.fontSize(12),
-                color: Colors.red.withValues(alpha: 0.7),
+                color: Theme.of(context).colorScheme.error.withValues(alpha: 0.7),
                 fontWeight: FontWeight.w500,
               ),
             ),

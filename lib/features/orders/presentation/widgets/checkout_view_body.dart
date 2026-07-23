@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/core/router/app_router.dart';
 import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
@@ -36,7 +37,9 @@ class CheckoutViewBody extends StatelessWidget {
                 builder: (context) => AlertDialog(
                   title: Text(
                     'checkout.out_of_stock_title'.tr(),
-                    style: const TextStyle(color: Colors.orange),
+                    style: TextStyle(
+                      color: Theme.of(context).extension<AppColorsExtension>()?.warning ?? Colors.orange,
+                    ),
                   ),
                   content: Text(
                     'checkout.out_of_stock_message'.tr(
@@ -180,7 +183,10 @@ class CheckoutViewBody extends StatelessWidget {
 
   void _showError(BuildContext context, String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message), backgroundColor: Colors.red),
+      SnackBar(
+        content: Text(message),
+        backgroundColor: Theme.of(context).colorScheme.error,
+      ),
     );
   }
 
@@ -194,8 +200,23 @@ class CheckoutViewBody extends StatelessWidget {
     }
 
     final cartState = context.read<CartCubit>().state;
-    if (cartState.items.isEmpty) {
+    final selectedItems = cartState.items
+        .where((item) => item.isSelected)
+        .toList();
+
+    if (selectedItems.isEmpty) {
       _showError(context, 'checkout.errors.cart_empty'.tr());
+      return;
+    }
+
+    // Verify stock BEFORE processing Stripe or Wallet payment
+    final outOfStockProduct = await context.read<OrderCubit>().checkStock(selectedItems);
+    if (!context.mounted) return;
+    if (outOfStockProduct != null) {
+      _showError(
+        context,
+        'checkout.out_of_stock_message'.tr(args: [outOfStockProduct]),
+      );
       return;
     }
 
@@ -238,9 +259,6 @@ class CheckoutViewBody extends StatelessWidget {
     if (paymentSuccess) {
       final addressStr =
           '${checkoutState.selectedAddress!.name}: ${checkoutState.selectedAddress!.street}, ${checkoutState.selectedAddress!.city}';
-      final selectedItems = cartState.items
-          .where((item) => item.isSelected)
-          .toList();
 
       final priceBeforeDiscount =
           selectedItems.fold<double>(

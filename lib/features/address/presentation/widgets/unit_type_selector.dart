@@ -71,7 +71,7 @@ class UnitTypeSelector extends StatelessWidget {
                 Set<WidgetState> states,
               ) {
                 if (states.contains(WidgetState.selected)) {
-                  return Colors.white;
+                  return Theme.of(context).colorScheme.onPrimary;
                 }
                 return Theme.of(context).primaryColor;
               }),

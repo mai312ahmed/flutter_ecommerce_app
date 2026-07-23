@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/utils/responsive_helper.dart';
 import '../../../../core/widgets/fade_in_widget.dart';
@@ -20,6 +21,7 @@ class SubcategoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorsExtension = Theme.of(context).extension<AppColorsExtension>();
     return FadeInWidget(
       delay: Duration(milliseconds: 50 * index),
       child: Card(
@@ -61,7 +63,8 @@ class SubcategoryCard extends StatelessWidget {
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.05),
+                        color: (colorsExtension?.shadow ?? Colors.black)
+                            .withValues(alpha: 0.05),
                         blurRadius: 5,
                         offset: const Offset(0, 2),
                       ),
