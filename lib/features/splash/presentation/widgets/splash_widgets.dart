@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import '../../../../core/utils/responsive_helper.dart';
 
 class SplashLogo extends StatelessWidget {
@@ -9,6 +10,7 @@ class SplashLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorsExtension = Theme.of(context).extension<AppColorsExtension>();
     return FadeTransition(
       opacity: fade,
       child: ScaleTransition(
@@ -17,15 +19,12 @@ class SplashLogo extends StatelessWidget {
           width: ResponsiveHelper.width(150, min: 120, max: 200),
           height: ResponsiveHelper.height(150, min: 120, max: 200),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [Color(0xFF8B5CF6), Color(0xFFEC4899)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
+            gradient: colorsExtension?.primaryGradient,
             shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.2),
+                color: (colorsExtension?.shadow ?? Colors.black)
+                    .withValues(alpha: 0.2),
                 blurRadius: ResponsiveHelper.width(20),
                 offset: Offset(0, ResponsiveHelper.height(10)),
               ),

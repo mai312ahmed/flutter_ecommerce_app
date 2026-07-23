@@ -16,7 +16,7 @@ class SplashTagline extends StatelessWidget {
         'splash.tagline'.tr(),
         style: theme.textTheme.titleMedium?.copyWith(
           fontSize: ResponsiveHelper.fontSize(16, min: 14, max: 20),
-          color: Colors.white.withValues(alpha: 0.9),
+          color: theme.colorScheme.onPrimary.withValues(alpha: 0.9),
         ),
       ),
     );

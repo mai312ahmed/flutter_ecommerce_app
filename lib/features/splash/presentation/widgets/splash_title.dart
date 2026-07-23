@@ -17,7 +17,7 @@ class SplashTitle extends StatelessWidget {
         style: theme.textTheme.displayMedium?.copyWith(
           fontSize: ResponsiveHelper.fontSize(36, min: 28, max: 48),
           fontWeight: FontWeight.bold,
-          color: Colors.white,
+          color: theme.colorScheme.onPrimary,
           letterSpacing: 2,
         ),
       ),

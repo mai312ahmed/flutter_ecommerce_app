@@ -10,7 +10,9 @@ class SplashLoadingIndicator extends StatelessWidget {
       width: ResponsiveHelper.width(40, min: 30, max: 50),
       height: ResponsiveHelper.height(40, min: 30, max: 50),
       child: CircularProgressIndicator(
-        valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
+        valueColor: AlwaysStoppedAnimation<Color>(
+          Theme.of(context).colorScheme.onPrimary,
+        ),
         strokeWidth: ResponsiveHelper.width(3, min: 2, max: 4),
       ),
     );

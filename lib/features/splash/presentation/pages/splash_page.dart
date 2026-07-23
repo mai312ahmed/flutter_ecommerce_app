@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/core/router/app_router.dart';
 import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
 import 'package:flutter_ecommerce_app/core/bloc/app_bloc.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_ecommerce_app/features/splash/presentation/widgets/splash_loading_indicator.dart';
 import 'package:flutter_ecommerce_app/features/splash/presentation/widgets/splash_tagline.dart';
 import 'package:flutter_ecommerce_app/features/splash/presentation/widgets/splash_title.dart';
@@ -71,7 +72,7 @@ class _SplashPageState extends State<SplashPage>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final colorsExtension = Theme.of(context).extension<AppColorsExtension>();
     return Scaffold(
       body: BlocListener<AppBloc, AppState>(
         listenWhen: (prev, curr) =>
@@ -80,11 +81,7 @@ class _SplashPageState extends State<SplashPage>
         listener: (context, state) => _navigateToNext(state),
         child: Container(
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [theme.primaryColor, theme.colorScheme.secondary],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
+            gradient: colorsExtension?.primaryGradient,
           ),
           child: Center(
             child: Column(
