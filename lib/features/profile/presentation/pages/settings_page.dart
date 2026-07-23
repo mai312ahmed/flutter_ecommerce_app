@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/core/theme/cubit/theme_cubit.dart';
 import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
@@ -37,10 +38,15 @@ class SettingsPage extends StatelessWidget {
   }
 
   Widget _buildClearCacheOption(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     return _buildContainer(
       context,
       child: ListTile(
-        leading: Icon(Icons.delete_sweep_outlined, color: Colors.orange),
+        leading: Icon(
+          Icons.delete_sweep_outlined,
+          color: colorsExtension?.warning ?? Colors.orange,
+        ),
         title: Text(
           'settings.clear_product_cache'.tr(),
           style: TextStyle(fontSize: ResponsiveHelper.fontSize(16)),
@@ -72,7 +78,7 @@ class SettingsPage extends StatelessWidget {
             },
             child: Text(
               'common.confirm'.tr(),
-              style: TextStyle(color: Colors.red),
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ),
         ],

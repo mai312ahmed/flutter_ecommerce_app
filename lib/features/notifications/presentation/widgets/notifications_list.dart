@@ -26,7 +26,7 @@ class NotificationsList extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildHeader(group['title'] as String),
+              _buildHeader(context, group['title'] as String),
               ...(group['items'] as List<NotificationModel>).map(
                 (item) => NotificationItem(item: item),
               ),
@@ -38,7 +38,7 @@ class NotificationsList extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(String title) {
+  Widget _buildHeader(BuildContext context, String title) {
     return FadeInLeft(
       duration: const Duration(milliseconds: 500),
       child: Padding(
@@ -48,7 +48,7 @@ class NotificationsList extends StatelessWidget {
           style: TextStyle(
             fontSize: ResponsiveHelper.fontSize(14),
             fontWeight: FontWeight.w800,
-            color: Colors.grey[500],
+            color: Theme.of(context).hintColor,
             letterSpacing: 1.2,
           ),
         ),

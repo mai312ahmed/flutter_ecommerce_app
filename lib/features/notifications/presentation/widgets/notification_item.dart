@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:animate_do/animate_do.dart';
@@ -13,6 +14,8 @@ class NotificationItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     return Dismissible(
       key: Key(item.id),
       direction: DismissDirection.endToStart,
@@ -22,31 +25,29 @@ class NotificationItem extends StatelessWidget {
       background: Container(
         margin: EdgeInsets.only(bottom: ResponsiveHelper.height(12)),
         decoration: BoxDecoration(
-          color: Colors.redAccent,
+          color: theme.colorScheme.error,
           borderRadius: BorderRadius.circular(ResponsiveHelper.radius(20)),
         ),
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: 20),
-        child: const Icon(Icons.delete_outline, color: Colors.white),
+        alignment: AlignmentDirectional.centerEnd,
+        padding: EdgeInsetsDirectional.only(end: ResponsiveHelper.width(20)),
+        child: Icon(Icons.delete_outline, color: theme.colorScheme.onPrimary),
       ),
       child: FadeInUp(
         child: Container(
           margin: EdgeInsets.only(bottom: ResponsiveHelper.height(12)),
           decoration: BoxDecoration(
-            color: Theme.of(context).cardColor,
+            color: theme.cardColor,
             borderRadius: BorderRadius.circular(ResponsiveHelper.radius(20)),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.03),
+                color: (colorsExtension?.shadow ?? Colors.black).withValues(alpha: 0.03),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
             ],
             border: !item.isRead
                 ? Border.all(
-                    color: Theme.of(
-                      context,
-                    ).primaryColor.withValues(alpha: 0.2),
+                    color: theme.primaryColor.withValues(alpha: 0.2),
                     width: 1.5,
                   )
                 : Border.all(color: Colors.transparent, width: 1.5),
@@ -68,14 +69,14 @@ class NotificationItem extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: _getIconColor(item.title).withValues(alpha: 0.1),
+                        color: _getIconColor(context, item.title).withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(
                           ResponsiveHelper.radius(14),
                         ),
                       ),
                       child: Icon(
                         _getIcon(item.title),
-                        color: _getIconColor(item.title),
+                        color: _getIconColor(context, item.title),
                         size: ResponsiveHelper.radius(24),
                       ),
                     ),
@@ -95,9 +96,7 @@ class NotificationItem extends StatelessWidget {
                                         ? FontWeight.w600
                                         : FontWeight.w800,
                                     fontSize: ResponsiveHelper.fontSize(15),
-                                    color: Theme.of(
-                                      context,
-                                    ).textTheme.titleMedium?.color,
+                                    color: theme.textTheme.titleMedium?.color,
                                   ),
                                 ),
                               ),
@@ -106,13 +105,11 @@ class NotificationItem extends StatelessWidget {
                                   width: 8,
                                   height: 8,
                                   decoration: BoxDecoration(
-                                    color: Theme.of(context).primaryColor,
+                                    color: theme.primaryColor,
                                     shape: BoxShape.circle,
                                     boxShadow: [
                                       BoxShadow(
-                                        color: Theme.of(
-                                          context,
-                                        ).primaryColor.withValues(alpha: 0.4),
+                                        color: theme.primaryColor.withValues(alpha: 0.4),
                                         blurRadius: 4,
                                         spreadRadius: 1,
                                       ),
@@ -126,11 +123,7 @@ class NotificationItem extends StatelessWidget {
                             item.body,
                             style: TextStyle(
                               fontSize: ResponsiveHelper.fontSize(13),
-                              color: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.color
-                                  ?.withValues(alpha: 0.7),
+                              color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
                               height: 1.4,
                             ),
                           ),
@@ -139,7 +132,7 @@ class NotificationItem extends StatelessWidget {
                             DateFormat.jm().format(item.timestamp),
                             style: TextStyle(
                               fontSize: ResponsiveHelper.fontSize(11),
-                              color: Colors.grey[400],
+                              color: theme.hintColor,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -175,18 +168,20 @@ class NotificationItem extends StatelessWidget {
     return Icons.notifications_none_rounded;
   }
 
-  Color _getIconColor(String title) {
+  Color _getIconColor(BuildContext context, String title) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     title = title.toLowerCase();
     if (title.contains('order')) {
-      return Colors.blue;
+      return theme.primaryColor;
     }
     if (title.contains('offer') ||
         title.contains('promo') ||
         title.contains('discount')) {
-      return Colors.orange;
+      return colorsExtension?.warning ?? Colors.orange;
     }
     if (title.contains('wallet') || title.contains('payment')) {
-      return Colors.green;
+      return colorsExtension?.success ?? Colors.green;
     }
     if (title.contains('account') || title.contains('security')) {
       return Colors.purple;

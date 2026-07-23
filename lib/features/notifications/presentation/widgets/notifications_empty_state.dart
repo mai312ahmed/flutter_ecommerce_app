@@ -42,7 +42,7 @@ class NotificationsEmptyState extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: ResponsiveHelper.fontSize(14),
-                  color: Colors.grey,
+                  color: Theme.of(context).hintColor,
                 ),
               ),
             ),
