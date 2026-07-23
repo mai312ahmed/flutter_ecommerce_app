@@ -22,7 +22,7 @@ class LoginSocialSection extends StatelessWidget {
                   child: Text(
                     'auth.or'.tr(),
                     style: TextStyle(
-                      color: Colors.grey[600],
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                       fontSize: ResponsiveHelper.fontSize(14),
                     ),
                   ),

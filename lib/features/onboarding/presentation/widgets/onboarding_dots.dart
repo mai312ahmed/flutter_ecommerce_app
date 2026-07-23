@@ -30,7 +30,7 @@ class OnboardingDots extends StatelessWidget {
           decoration: BoxDecoration(
             color: index == currentIndex
                 ? theme.colorScheme.primary
-                : Colors.grey.shade300,
+                : theme.colorScheme.primary.withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(
               ResponsiveHelper.radius(4),
             ),

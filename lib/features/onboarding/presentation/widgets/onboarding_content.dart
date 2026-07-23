@@ -46,7 +46,7 @@ class OnboardingContent extends StatelessWidget {
                   item.subtitle.tr(),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyLarge?.copyWith(
-                    color: Colors.grey,
+                    color: theme.colorScheme.onSurfaceVariant,
                     fontSize: ResponsiveHelper.fontSize(16),
                   ),
                 ),

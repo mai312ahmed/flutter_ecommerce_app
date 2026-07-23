@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_colors_extension.dart';
 import '../../../../../core/utils/responsive_helper.dart';
 
 class SocialPlatformButton extends StatelessWidget {
@@ -24,6 +25,7 @@ class SocialPlatformButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorsExtension = Theme.of(context).extension<AppColorsExtension>();
     return Container(
       width: double.infinity,
       height: ResponsiveHelper.height(56, min: 52, max: 64),
@@ -33,7 +35,8 @@ class SocialPlatformButton extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: (colorsExtension?.shadow ?? Colors.black)
+                .withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -50,8 +53,11 @@ class SocialPlatformButton extends StatelessWidget {
               ResponsiveHelper.radius(16, min: 12, max: 20),
             ),
             side: BorderSide(
-              color: backgroundColor == Colors.white
-                  ? Colors.grey[200]!
+              color: (backgroundColor == Colors.white ||
+                      backgroundColor == const Color(0xFF303030))
+                  ? (Theme.of(context).brightness == Brightness.dark
+                      ? Colors.grey[800]!
+                      : Colors.grey[200]!)
                   : Colors.transparent,
               width: 1,
             ),

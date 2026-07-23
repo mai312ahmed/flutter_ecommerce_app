@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../../../core/theme/app_colors.dart';
+import '../../../../../core/theme/app_colors_extension.dart';
 import '../../../../../core/utils/responsive_helper.dart';
 
 class AuthHeader extends StatelessWidget {
@@ -10,6 +10,8 @@ class AuthHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorsExtension = theme.extension<AppColorsExtension>();
     return Column(
       children: [
         Center(
@@ -17,11 +19,11 @@ class AuthHeader extends StatelessWidget {
             width: ResponsiveHelper.width(100),
             height: ResponsiveHelper.height(100),
             decoration: BoxDecoration(
-              gradient: AppColors.primaryGradient,
+              gradient: colorsExtension?.primaryGradient,
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.primaryPurple.withValues(alpha: 0.3),
+                  color: theme.colorScheme.primary.withValues(alpha: 0.3),
                   blurRadius: ResponsiveHelper.radius(20),
                   offset: const Offset(0, 10),
                 ),
@@ -41,7 +43,7 @@ class AuthHeader extends StatelessWidget {
           style: TextStyle(
             fontSize: ResponsiveHelper.fontSize(28),
             fontWeight: FontWeight.bold,
-            color: AppColors.textPrimary,
+            color: theme.colorScheme.onSurface,
           ),
           textAlign: TextAlign.center,
         ),
@@ -50,7 +52,7 @@ class AuthHeader extends StatelessWidget {
           subtitle,
           style: TextStyle(
             fontSize: ResponsiveHelper.fontSize(16),
-            color: AppColors.textSecondary,
+            color: theme.colorScheme.onSurfaceVariant,
           ),
           textAlign: TextAlign.center,
         ),

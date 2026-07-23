@@ -21,6 +21,7 @@ class SocialAuthButtons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool anyLoading = isGoogleLoading || isAppleLoading;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Column(
       children: [
         SocialPlatformButton(
@@ -28,18 +29,18 @@ class SocialAuthButtons extends StatelessWidget {
           icon: FontAwesomeIcons.google,
           iconColor: const Color(0xFFDB4437),
           onPressed: anyLoading ? null : onGooglePressed,
-          backgroundColor: Colors.white,
-          textColor: Colors.black87,
+          backgroundColor: isDark ? const Color(0xFF303030) : Colors.white,
+          textColor: isDark ? Colors.white : Colors.black87,
           isLoading: isGoogleLoading,
         ),
         SizedBox(height: ResponsiveHelper.height(16, min: 12, max: 20)),
         SocialPlatformButton(
           label: 'auth.apple_sign_in'.tr(),
           icon: FontAwesomeIcons.apple,
-          iconColor: Colors.white,
+          iconColor: isDark ? Colors.black : Colors.white,
           onPressed: anyLoading ? null : onApplePressed,
-          backgroundColor: Colors.black,
-          textColor: Colors.white,
+          backgroundColor: isDark ? Colors.white : Colors.black,
+          textColor: isDark ? Colors.black : Colors.white,
           isLoading: isAppleLoading,
         ),
       ],

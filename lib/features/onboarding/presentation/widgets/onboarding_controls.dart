@@ -31,7 +31,7 @@ class OnboardingControls extends StatelessWidget {
               child: Text(
                 'onboarding_nav.skip'.tr(),
                 style: TextStyle(
-                  color: Colors.grey,
+                  color: theme.colorScheme.onSurfaceVariant,
                   fontSize: ResponsiveHelper.fontSize(16),
                 ),
               ),

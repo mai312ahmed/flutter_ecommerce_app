@@ -15,7 +15,7 @@ class LoginFooter extends StatelessWidget {
           '${'auth.no_account'.tr()} ',
           style: TextStyle(
             fontSize: ResponsiveHelper.fontSize(14),
-            color: Colors.grey[600],
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
         ),
         TextButton(
