@@ -43,7 +43,38 @@ class ProductDetailsPage extends StatelessWidget {
           if (state.status == ProductStatus.error) {
             return Scaffold(
               appBar: AppBar(),
-              body: Center(child: Text(state.errorMessage ?? 'Error')),
+              body: Center(
+                child: Padding(
+                  padding: ResponsiveHelper.padding(all: 20),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.error_outline_rounded,
+                        size: ResponsiveHelper.radius(60),
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                      SizedBox(height: ResponsiveHelper.height(16)),
+                      Text(
+                        state.errorMessage ?? 'common.error'.tr(),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: ResponsiveHelper.fontSize(16),
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      SizedBox(height: ResponsiveHelper.height(20)),
+                      ElevatedButton.icon(
+                        onPressed: () {
+                          context.read<ProductCubit>().loadProductById(productId!);
+                        },
+                        icon: const Icon(Icons.refresh),
+                        label: Text('common.retry'.tr()),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             );
           }
 
@@ -72,7 +103,7 @@ class ProductDetailsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      appBar: prodectDetailsAppbar(context),
+      appBar: productDetailsAppBar(context),
       body: SafeArea(
         child: ProductDetailsViewBody(
           product: product,
@@ -82,7 +113,7 @@ class ProductDetailsView extends StatelessWidget {
     );
   }
 
-  CustomAppBar prodectDetailsAppbar(BuildContext context) {
+  CustomAppBar productDetailsAppBar(BuildContext context) {
     return CustomAppBar(
       title: product.localizedTitle(context.locale.languageCode),
       actions: [
