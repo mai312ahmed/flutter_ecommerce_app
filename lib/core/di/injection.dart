@@ -16,6 +16,7 @@ import 'modules/address_module.dart';
 import 'modules/wallet_module.dart';
 import 'modules/misc_module.dart';
 import 'modules/home_module.dart';
+import '../bloc/app_bloc.dart';
 
 export 'service_locator.dart';
 
@@ -31,6 +32,18 @@ Future<void> initDependencies() async {
   initWalletModule();
   initMiscModules();
   initHomeModule();
+
+  // AppBloc must be registered last — it depends on services from misc_module
+  sl.registerLazySingleton(
+    () => AppBloc(
+      authRepository: sl(),
+      storageService: sl(),
+      wishlistRepository: sl(),
+      cartRepository: sl(),
+      notificationService: sl(),
+      productSeedingService: sl(),
+    ),
+  );
 }
 
 Future<void> clearAllLocalData() async {

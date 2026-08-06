@@ -6,6 +6,7 @@ import 'package:flutter_ecommerce_app/features/auth/domain/entities/user.dart';
 import 'app_event.dart';
 
 import 'package:flutter_ecommerce_app/core/services/notification_service.dart';
+import 'package:flutter_ecommerce_app/core/services/product_seeding_service.dart';
 import 'package:flutter_ecommerce_app/features/cart/domain/repositories/cart_repository.dart';
 import 'package:flutter_ecommerce_app/features/wishlist/domain/repositories/wishlist_repository.dart';
 
@@ -17,6 +18,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
   final WishlistRepository _wishlistRepository;
   final CartRepository _cartRepository;
   final NotificationService _notificationService;
+  final ProductSeedingService _productSeedingService;
 
   AppBloc({
     required AuthRepository authRepository,
@@ -24,11 +26,13 @@ class AppBloc extends Bloc<AppEvent, AppState> {
     required WishlistRepository wishlistRepository,
     required CartRepository cartRepository,
     required NotificationService notificationService,
+    required ProductSeedingService productSeedingService,
   }) : _authRepository = authRepository,
        _storageService = storageService,
        _wishlistRepository = wishlistRepository,
        _cartRepository = cartRepository,
        _notificationService = notificationService,
+       _productSeedingService = productSeedingService,
        super(const AppState(status: AppStatus.initial)) {
     on<AppStarted>(_onAppStarted);
     on<LoggedIn>(_onLoggedIn);
@@ -100,8 +104,16 @@ class AppBloc extends Bloc<AppEvent, AppState> {
   }
 
   void _syncUserData() {
-    _wishlistRepository.syncWishlist();
-    _cartRepository.syncCart();
+    // Seed products first (idempotent — skips if already seeded)
+    _productSeedingService.seedProducts().then((_) {
+      // Only sync user data after ensuring products exist
+      _wishlistRepository.syncWishlist();
+      _cartRepository.syncCart();
+    }).catchError((e) {
+      // If seeding fails, still try to sync
+      _wishlistRepository.syncWishlist();
+      _cartRepository.syncCart();
+    });
     _notificationService.syncNotifications();
   }
 }

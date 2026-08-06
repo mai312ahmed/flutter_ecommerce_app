@@ -10,8 +10,8 @@ import '../../../../features/auth/domain/usecases/sign_in_with_apple_use_case.da
 import '../../../../features/auth/domain/usecases/send_password_reset_email_use_case.dart';
 import '../../../../features/auth/presentation/login/cubit/login_cubit.dart';
 import '../../../../features/auth/presentation/register/cubit/register_cubit.dart';
-import '../../bloc/app_bloc.dart';
 import '../service_locator.dart';
+
 
 void initAuthModule() {
   sl.registerLazySingleton<AuthRemoteDataSource>(
@@ -41,16 +41,6 @@ void initAuthModule() {
   sl.registerLazySingleton(() => SignInWithGoogleUseCase(sl()));
   sl.registerLazySingleton(() => SignInWithAppleUseCase(sl()));
   sl.registerLazySingleton(() => SendPasswordResetEmailUseCase(sl()));
-
-  sl.registerLazySingleton(
-    () => AppBloc(
-      authRepository: sl(),
-      storageService: sl(),
-      wishlistRepository: sl(),
-      cartRepository: sl(),
-      notificationService: sl(),
-    ),
-  );
 
   sl.registerFactory(
     () => LoginCubit(
