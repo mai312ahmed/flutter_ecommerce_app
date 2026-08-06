@@ -1,4 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/utils/extensions.dart';
+import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
+import 'package:flutter_ecommerce_app/core/widgets/app_text.dart';
 
 class RetryButton extends StatelessWidget {
   final VoidCallback onRetry;
@@ -9,24 +13,21 @@ class RetryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      height: 56,
+      height: ResponsiveHelper.height(56),
       child: ElevatedButton.icon(
         onPressed: onRetry,
         icon: const Icon(Icons.refresh_rounded),
-        label: const Text(
-          'RETRY INITIALIZATION',
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 1.2,
-          ),
+        label: AppText.button(
+          context.tr('initialization.retry_button'),
+          color: context.colors.onError,
+          fontWeight: FontWeight.bold,
         ),
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF1A1A1A),
-          foregroundColor: Colors.white,
+          backgroundColor: context.colors.error,
+          foregroundColor: context.colors.onError,
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(ResponsiveHelper.radius(16)),
           ),
         ),
       ),

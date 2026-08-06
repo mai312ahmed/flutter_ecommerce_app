@@ -115,6 +115,11 @@
   "splash": {
     "tagline": "Shop Smart"
   },
+  "initialization": {
+    "failed_title": "Initialization Failed",
+    "failed_subtitle": "Something went wrong while setting up the application. Please check your connection and try again.",
+    "retry_button": "RETRY INITIALIZATION"
+  },
 
   "errors": {
     "server_error": "Server error occurred",

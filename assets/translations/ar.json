@@ -116,6 +116,11 @@
   "splash": {
     "tagline": "تسوق بذكاء"
   },
+  "initialization": {
+    "failed_title": "فشل بدء التشغيل",
+    "failed_subtitle": "حدث خطأ ما أثناء إعداد التطبيق. يرجى التحقق من اتصالك والمحاولة مرة أخرى.",
+    "retry_button": "إعادة المحاولة"
+  },
 
   "errors": {
     "server_error": "حدث خطأ في الخادم",

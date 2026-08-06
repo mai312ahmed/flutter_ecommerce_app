@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/utils/extensions.dart';
+import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
+import 'package:flutter_ecommerce_app/core/widgets/app_text.dart';
 
 class ErrorDetails extends StatelessWidget {
   final Object error;
@@ -7,27 +10,30 @@ class ErrorDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: ResponsiveHelper.padding(all: 16),
       decoration: BoxDecoration(
-        color: Colors.grey.shade100,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey.shade200),
+        color: colors.surfaceContainerHighest.withValues(alpha: 0.5),
+        borderRadius: BorderRadius.circular(ResponsiveHelper.radius(12)),
+        border: Border.all(color: colors.outlineVariant),
       ),
       child: Row(
         children: [
-          Icon(Icons.terminal_rounded, size: 18, color: Colors.grey.shade600),
-          const SizedBox(width: 12),
+          Icon(
+            Icons.terminal_rounded,
+            size: ResponsiveHelper.radius(18),
+            color: colors.onSurfaceVariant,
+          ),
+          SizedBox(width: ResponsiveHelper.width(12)),
           Expanded(
-            child: Text(
+            child: AppText.caption(
               error.toString(),
-              style: TextStyle(
-                fontFamily: 'monospace',
-                fontSize: 12,
-                color: Colors.grey.shade800,
-              ),
+              color: colors.onSurface,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
+              customStyle: const TextStyle(fontFamily: 'monospace'),
             ),
           ),
         ],

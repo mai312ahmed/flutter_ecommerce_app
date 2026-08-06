@@ -19,7 +19,6 @@ void main() async {
       ),
     );
   } catch (e, stackTrace) {
-    // for development only
     debugPrint('FATAL ERROR DURING INIT: $e');
     debugPrint(stackTrace.toString());
     runApp(InitializationErrorApp(error: e, onRetry: () => main()));

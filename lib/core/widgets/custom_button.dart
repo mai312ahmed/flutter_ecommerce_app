@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import '../utils/extensions.dart';
 import '../utils/responsive_helper.dart';
+import 'app_text.dart';
 
 class CustomButton extends StatelessWidget {
   final String text;
@@ -29,9 +31,10 @@ class CustomButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final effectiveHeight = height ?? 50.0;
     final effectiveBorderRadius = borderRadius ?? 12.0;
+    final buttonColor = backgroundColor ?? context.colors.primary;
+    final contentColor = textColor ?? context.colors.onPrimary;
 
     return SizedBox(
       width: width != null ? ResponsiveHelper.width(width!) : null,
@@ -39,9 +42,9 @@ class CustomButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: isLoading ? null : onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: backgroundColor ?? theme.primaryColor,
-          foregroundColor: textColor ?? Colors.white,
-          padding: padding,
+          backgroundColor: buttonColor,
+          foregroundColor: contentColor,
+          padding: padding ?? ResponsiveHelper.padding(horizontal: 16, vertical: 8),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
               ResponsiveHelper.radius(effectiveBorderRadius),
@@ -51,39 +54,33 @@ class CustomButton extends StatelessWidget {
         ),
         child: isLoading
             ? SizedBox(
-                width: ResponsiveHelper.width(24),
-                height: ResponsiveHelper.height(24),
+                width: ResponsiveHelper.radius(24),
+                height: ResponsiveHelper.radius(24),
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                    textColor ?? Colors.white,
-                  ),
+                  valueColor: AlwaysStoppedAnimation<Color>(contentColor),
                 ),
               )
             : icon != null
-            ? Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  icon!,
-                  SizedBox(width: ResponsiveHelper.width(8)),
-                  Text(
+                ? Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      icon!,
+                      SizedBox(width: ResponsiveHelper.width(8)),
+                      AppText.button(
+                        text,
+                        color: contentColor,
+                        fontWeight: FontWeight.w600,
+                        fontSize: ResponsiveHelper.fontSize(16),
+                      ),
+                    ],
+                  )
+                : AppText.button(
                     text,
-                    style: theme.textTheme.labelLarge?.copyWith(
-                      color: textColor ?? Colors.white,
-                      fontWeight: FontWeight.w600,
-                      fontSize: ResponsiveHelper.fontSize(16),
-                    ),
+                    color: contentColor,
+                    fontWeight: FontWeight.w600,
+                    fontSize: ResponsiveHelper.fontSize(16),
                   ),
-                ],
-              )
-            : Text(
-                text,
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: textColor ?? Colors.white,
-                  fontWeight: FontWeight.w600,
-                  fontSize: ResponsiveHelper.fontSize(16),
-                ),
-              ),
       ),
     );
   }

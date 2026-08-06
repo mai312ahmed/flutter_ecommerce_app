@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../utils/extensions.dart';
 import '../utils/responsive_helper.dart';
+import 'app_text.dart';
 
 class CustomTextField extends StatelessWidget {
   final String? label;
@@ -50,11 +52,11 @@ class CustomTextField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (label != null) ...[
-          Text(
+          AppText.caption(
             label!,
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              fontSize: ResponsiveHelper.fontSize(14),
-            ),
+            fontWeight: FontWeight.w600,
+            color: context.colors.onSurface,
+            fontSize: ResponsiveHelper.fontSize(14),
           ),
           SizedBox(height: ResponsiveHelper.height(8)),
         ],
@@ -74,13 +76,14 @@ class CustomTextField extends StatelessWidget {
           readOnly: readOnly,
           onTap: onTap,
           onTapOutside: (event) => FocusScope.of(context).unfocus(),
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+          style: context.theme.textTheme.bodyMedium?.copyWith(
+            color: context.colors.onSurface,
             fontSize: ResponsiveHelper.fontSize(14),
           ),
           decoration: InputDecoration(
             hintText: hint,
-            hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: Colors.grey,
+            hintStyle: context.theme.textTheme.bodyMedium?.copyWith(
+              color: context.colors.onSurfaceVariant,
               fontSize: ResponsiveHelper.fontSize(12),
             ),
             prefixIcon: prefixIcon,

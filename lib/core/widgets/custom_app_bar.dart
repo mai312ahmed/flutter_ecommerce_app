@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ecommerce_app/core/utils/extensions.dart';
 import 'package:flutter_ecommerce_app/core/utils/responsive_helper.dart';
+import 'package:flutter_ecommerce_app/core/widgets/app_text.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
@@ -18,13 +20,11 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      title: Text(
+      title: AppText.h2(
         title,
-        style: TextStyle(
-          fontSize: ResponsiveHelper.fontSize(20),
-          fontWeight: FontWeight.bold,
-          color: Theme.of(context).appBarTheme.titleTextStyle?.color,
-        ),
+        fontSize: ResponsiveHelper.fontSize(20),
+        fontWeight: FontWeight.bold,
+        color: context.colors.onSurface,
       ),
       centerTitle: centerTitle,
       actions: actions,

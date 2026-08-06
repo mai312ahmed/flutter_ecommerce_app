@@ -1,17 +1,17 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import '../utils/extensions.dart';
 import '../utils/responsive_helper.dart';
+import 'app_text.dart';
 
-class ErrorWidget extends StatelessWidget {
+class CustomErrorWidget extends StatelessWidget {
   final String message;
   final VoidCallback? onRetry;
 
-  const ErrorWidget({super.key, required this.message, this.onRetry});
+  const CustomErrorWidget({super.key, required this.message, this.onRetry});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Center(
       child: Padding(
         padding: ResponsiveHelper.padding(all: 24),
@@ -20,22 +20,27 @@ class ErrorWidget extends StatelessWidget {
           children: [
             Icon(
               Icons.error_outline,
-              size: ResponsiveHelper.fontSize(64),
-              color: theme.colorScheme.error,
+              size: ResponsiveHelper.radius(64),
+              color: context.colors.error,
             ),
             SizedBox(height: ResponsiveHelper.height(16)),
-            Text(
+            AppText.body(
               message,
-              style: theme.textTheme.bodyLarge,
               textAlign: TextAlign.center,
+              color: context.colors.onSurface,
             ),
             if (onRetry != null) ...[
               SizedBox(height: ResponsiveHelper.height(24)),
               ElevatedButton.icon(
                 onPressed: onRetry,
-                icon: const Icon(Icons.refresh),
-                label: Text('common.retry'.tr()),
+                icon: Icon(Icons.refresh, size: ResponsiveHelper.radius(20)),
+                label: AppText.button(
+                  'common.retry'.tr(),
+                  color: context.colors.onPrimary,
+                ),
                 style: ElevatedButton.styleFrom(
+                  backgroundColor: context.colors.primary,
+                  foregroundColor: context.colors.onPrimary,
                   padding: ResponsiveHelper.padding(
                     horizontal: 24,
                     vertical: 12,
@@ -49,3 +54,5 @@ class ErrorWidget extends StatelessWidget {
     );
   }
 }
+
+typedef AppErrorWidget = CustomErrorWidget;

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart' as easy;
 import 'package:easy_localization/easy_localization.dart';
+import '../theme/app_colors_extension.dart';
 
 extension StringExtension on String {
   String capitalize() {
@@ -156,3 +157,12 @@ extension ListExtension<T> on List<T> {
 
   T? get lastOrNull => isEmpty ? null : last;
 }
+
+extension BuildContextThemeExtension on BuildContext {
+  ThemeData get theme => Theme.of(this);
+  ColorScheme get colors => Theme.of(this).colorScheme;
+  AppColorsExtension get appColors =>
+      Theme.of(this).extension<AppColorsExtension>()!;
+  bool get isDarkMode => Theme.of(this).brightness == Brightness.dark;
+}
+

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import '../utils/extensions.dart';
 import '../utils/responsive_helper.dart';
+import 'app_text.dart';
 
 class EmptyStateWidget extends StatelessWidget {
   final String message;
@@ -21,8 +23,6 @@ class EmptyStateWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Center(
       child: Padding(
         padding: padding ?? ResponsiveHelper.padding(all: 24),
@@ -31,20 +31,34 @@ class EmptyStateWidget extends StatelessWidget {
           children: [
             Icon(
               icon,
-              size: iconSize ?? ResponsiveHelper.fontSize(80),
-              color: theme.hintColor,
+              size: iconSize != null
+                  ? ResponsiveHelper.radius(iconSize!)
+                  : ResponsiveHelper.radius(80),
+              color: context.colors.outline,
             ),
             SizedBox(height: ResponsiveHelper.height(16)),
-            Text(
+            AppText.body(
               message,
-              style: theme.textTheme.bodyLarge?.copyWith(
-                color: theme.textTheme.bodyLarge?.color?.withValues(alpha: 0.6),
-              ),
+              color: context.colors.onSurfaceVariant,
               textAlign: TextAlign.center,
             ),
             if (actionText != null && onAction != null) ...[
               SizedBox(height: ResponsiveHelper.height(24)),
-              ElevatedButton(onPressed: onAction, child: Text(actionText!)),
+              ElevatedButton(
+                onPressed: onAction,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: context.colors.primary,
+                  foregroundColor: context.colors.onPrimary,
+                  padding: ResponsiveHelper.padding(
+                    horizontal: 24,
+                    vertical: 12,
+                  ),
+                ),
+                child: AppText.button(
+                  actionText!,
+                  color: context.colors.onPrimary,
+                ),
+              ),
             ],
           ],
         ),
