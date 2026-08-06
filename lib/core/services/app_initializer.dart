@@ -7,7 +7,6 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_ecommerce_app/core/config/app_config.dart';
 import 'package:flutter_ecommerce_app/core/di/injection.dart';
 import 'package:flutter_ecommerce_app/core/services/notification_service.dart';
-import 'package:flutter_ecommerce_app/core/services/product_seeding_service.dart';
 import 'package:flutter_ecommerce_app/firebase_options.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 
@@ -31,8 +30,9 @@ class AppInitializer {
     await _initNotifications();
     debugPrint('Step: Notifications Initialized.');
 
-    debugPrint('Step: App Initialized. Starting background seeding...');
-    _seedData();
+    debugPrint('Step: App Initialized.');
+    // Automatic seeding is disabled on startup to prevent permission-denied errors when rules are enabled.
+    // Call ProductSeedingService.seedAll() manually when needed.
   }
 
   static Future<void> _initFirebase() async {
@@ -63,20 +63,14 @@ class AppInitializer {
 
   static Future<void> _initNotifications() async {
     try {
-      await sl<NotificationService>().initialize();
+      await sl<NotificationService>().initialize().timeout(
+        const Duration(seconds: 3),
+        onTimeout: () {
+          debugPrint('Notification initialization timed out, continuing startup...');
+        },
+      );
     } catch (e) {
       debugPrint('Notification initialization warning: $e');
-    }
-  }
-
-  static Future<void> _seedData() async {
-    try {
-      final seedingService = sl<ProductSeedingService>();
-      seedingService.seedAll().catchError((e) {
-        debugPrint('Seeding warning: $e');
-      });
-    } catch (e) {
-      debugPrint('Seeding service not found: $e');
     }
   }
 }

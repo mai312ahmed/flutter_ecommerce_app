@@ -56,17 +56,60 @@ class ProductFirestoreDataSource implements ProductRemoteDataSource {
   @override
   Future<ProductModel> getProductById(int id) async {
     try {
-      final doc = await _firestore
+      debugPrint('🔍 [ProductFirestore] getProductById called with id=$id (type: ${id.runtimeType})');
+
+      // First try by document ID (for seeded data with numeric doc IDs)
+      final docById = await _firestore
           .collection('products')
           .doc(id.toString())
           .get();
 
-      if (!doc.exists) {
-        throw FirebaseErrorHandler.handle(
-          FirebaseException(plugin: 'firestore', code: 'not-found'),
-        );
+      debugPrint('🔍 [ProductFirestore] doc("$id").exists = ${docById.exists}');
+
+      if (docById.exists) {
+        final data = docById.data() as Map<String, dynamic>;
+        debugPrint('✅ [ProductFirestore] Found by doc ID: ${data['id']}');
+        return ProductModel.fromJson(data);
       }
-      return ProductModel.fromJson(doc.data() as Map<String, dynamic>);
+
+      // Fallback: query by the 'id' field (for auto-generated doc IDs)
+      debugPrint('🔍 [ProductFirestore] Trying where("id", isEqualTo: $id)...');
+      final snapshot = await _firestore
+          .collection('products')
+          .where('id', isEqualTo: id)
+          .limit(1)
+          .get();
+
+      debugPrint('🔍 [ProductFirestore] Query result count: ${snapshot.docs.length}');
+
+      if (snapshot.docs.isEmpty) {
+        // Try with the id as a string in case it was stored differently
+        debugPrint('⚠ [ProductFirestore] Not found by int id. Trying string "$id"...');
+        final snapshotStr = await _firestore
+            .collection('products')
+            .where('id', isEqualTo: id.toString())
+            .limit(1)
+            .get();
+        debugPrint('🔍 [ProductFirestore] String query result: ${snapshotStr.docs.length}');
+
+        if (snapshotStr.docs.isEmpty) {
+          // Log first few products to understand the collection structure
+          final sample = await _firestore.collection('products').limit(3).get();
+          debugPrint('🔍 [ProductFirestore] Sample docs (${sample.docs.length}):');
+          for (final doc in sample.docs) {
+            final data = doc.data();
+            debugPrint('   docId=${doc.id}, id=${data['id']} (${data['id']?.runtimeType})');
+          }
+          throw FirebaseErrorHandler.handle(
+            FirebaseException(plugin: 'firestore', code: 'not-found'),
+          );
+        }
+        final data = snapshotStr.docs.first.data();
+        return ProductModel.fromJson(data);
+      }
+
+      final data = snapshot.docs.first.data();
+      return ProductModel.fromJson(data);
     } catch (e) {
       throw FirebaseErrorHandler.handle(e);
     }

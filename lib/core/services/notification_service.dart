@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -49,7 +50,13 @@ class NotificationService {
   }
 
   Future<void> _requestPermissions() async {
-    await _fcm.requestPermission(alert: true, badge: true, sound: true);
+    try {
+      await _fcm
+          .requestPermission(alert: true, badge: true, sound: true)
+          .timeout(const Duration(seconds: 2));
+    } catch (e) {
+      debugPrint('FCM requestPermission timeout/error: $e');
+    }
   }
 
   Future<void> _initLocalNotifications() async {
@@ -97,21 +104,40 @@ class NotificationService {
     FirebaseMessaging.onMessageOpenedApp.listen(_onNotificationOpenedApp);
 
     // App closed interaction
-    final initialMessage = await _fcm.getInitialMessage();
-    if (initialMessage != null) {
-      _onNotificationOpenedApp(initialMessage);
+    try {
+      if (defaultTargetPlatform == TargetPlatform.iOS) {
+        final apns = await _fcm.getAPNSToken();
+        if (apns == null) return;
+      }
+      final initialMessage = await _fcm.getInitialMessage();
+      if (initialMessage != null) {
+        _onNotificationOpenedApp(initialMessage);
+      }
+    } catch (e) {
+      debugPrint('FCM getInitialMessage error: $e');
     }
   }
 
   void _logFcmToken() async {
-    final token = await getToken();
-    if (token != null) {
-      debugPrint("\n?? [FCM] TOKEN: $token\n");
+    try {
+      final token = await getToken();
+      if (token != null) {
+        debugPrint("\n?? [FCM] TOKEN: $token\n");
+      }
+    } catch (e) {
+      debugPrint('FCM Token log error: $e');
     }
   }
 
   Future<String?> getToken() async {
     try {
+      if (defaultTargetPlatform == TargetPlatform.iOS) {
+        final apnsToken = await _fcm.getAPNSToken();
+        if (apnsToken == null) {
+          debugPrint('APNS token not ready yet on iOS. Skipping FCM token.');
+          return null;
+        }
+      }
       return await _fcm.getToken();
     } catch (e) {
       debugPrint('Error getting FCM token: $e');

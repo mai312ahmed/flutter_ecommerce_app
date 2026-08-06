@@ -12,7 +12,19 @@
           "package_name": "com.example.flutter_ecommerce_app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "801799006385-bjuirg0hc9bva3toeqvg3oerlj5jh5n2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.flutter_ecommerce_app"
+          }
+        },
+        {
+          "client_id": "801799006385-7r8oh3ouom93auivoa9m3uamco0lnaeh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDLCsb46z6UcMACC5gAGfVdt6MyEV1Cwuc"
@@ -20,7 +32,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "801799006385-7r8oh3ouom93auivoa9m3uamco0lnaeh.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

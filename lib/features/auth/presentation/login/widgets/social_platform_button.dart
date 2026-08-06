@@ -5,7 +5,7 @@ import '../../../../../core/utils/responsive_helper.dart';
 
 class SocialPlatformButton extends StatelessWidget {
   final String label;
-  final IconData icon;
+  final dynamic icon;
   final Color iconColor;
   final VoidCallback? onPressed;
   final Color backgroundColor;
@@ -83,11 +83,18 @@ class SocialPlatformButton extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        FaIcon(
-          icon,
-          color: iconColor,
-          size: ResponsiveHelper.fontSize(20, min: 18, max: 24),
-        ),
+        if (icon is FaIconData)
+          FaIcon(
+            icon as FaIconData,
+            color: iconColor,
+            size: ResponsiveHelper.fontSize(20, min: 18, max: 24),
+          )
+        else if (icon is IconData)
+          Icon(
+            icon as IconData,
+            color: iconColor,
+            size: ResponsiveHelper.fontSize(20, min: 18, max: 24),
+          ),
         SizedBox(width: ResponsiveHelper.width(12)),
         Text(
           label,

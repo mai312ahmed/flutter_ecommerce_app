@@ -27,6 +27,6 @@ final List<OnboardingItem> onboardingItems = [
     title: 'onboarding.title_3',
     subtitle: 'onboarding.subtitle_3',
     image:
-        'https://images.unsplash.com/photo-1586880244406-55983627908c?ixlib=rb-4.0.3&auto=format&fit=contain&w=500&q=80',
+        'https://images.unsplash.com/photo-1565891741441-64926e441838?auto=format&fit=crop&w=600&q=80',
   ),
 ];

@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_ecommerce_app/features/categories/data/static_categories.dart';
 import 'package:flutter_ecommerce_app/features/products/data/models/product_model.dart';
 import 'package:flutter_ecommerce_app/features/products/data/models/review_model.dart';
@@ -8,6 +9,22 @@ import 'package:injectable/injectable.dart';
 @lazySingleton
 class ProductSeedingService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+
+  Future<bool> _safeCommit(WriteBatch batch) async {
+    try {
+      await batch.commit();
+      return true;
+    } on FirebaseException catch (e) {
+      debugPrint('? [Firestore Batch] Firebase error [${e.code}]: ${e.message}');
+      return false;
+    } on PlatformException catch (e) {
+      debugPrint('? [Firestore Batch] Platform error: ${e.message}');
+      return false;
+    } catch (e) {
+      debugPrint('? [Firestore Batch] Error: $e');
+      return false;
+    }
+  }
 
   Future<void> seedAll() async {
     debugPrint('?? [Firestore] Starting data check…');
@@ -73,7 +90,11 @@ class ProductSeedingService {
         }
         categoriesBatch.set(categoriesCollection.doc(), data);
       }
-      await categoriesBatch.commit();
+      final categoriesSuccess = await _safeCommit(categoriesBatch);
+      if (!categoriesSuccess) {
+        debugPrint('? [Firestore] Skipping further seeding due to permission error.');
+        return false;
+      }
       debugPrint('? [Firestore] ${appCategories.length} categories re-seeded.');
 
       // 3. Generate Mock Products (Bilingual, 2 products per subcategory)
@@ -401,14 +422,15 @@ class ProductSeedingService {
         operationCount++;
 
         if (operationCount >= 450) {
-          await uploadBatch.commit();
+          final success = await _safeCommit(uploadBatch);
+          if (!success) return false;
           uploadBatch = _firestore.batch();
           operationCount = 0;
         }
       }
 
       if (operationCount > 0) {
-        await uploadBatch.commit();
+        await _safeCommit(uploadBatch);
       }
 
       debugPrint('? [Firestore] Seeding complete! Generated and uploaded ${generatedProducts.length} bilingual products.');
@@ -420,16 +442,24 @@ class ProductSeedingService {
   }
 
   Future<void> _clearCollection(String collectionName) async {
-    final collection = _firestore.collection(collectionName);
-    final snapshot = await collection.get();
-    if (snapshot.docs.isEmpty) return;
+    try {
+      final collection = _firestore.collection(collectionName);
+      final snapshot = await collection.get();
+      if (snapshot.docs.isEmpty) return;
 
-    final batch = _firestore.batch();
-    for (final doc in snapshot.docs) {
-      batch.delete(doc.reference);
+      final batch = _firestore.batch();
+      for (final doc in snapshot.docs) {
+        batch.delete(doc.reference);
+      }
+      await batch.commit();
+      debugPrint('? [Firestore] Collection $collectionName cleared.');
+    } on FirebaseException catch (e) {
+      debugPrint(
+        '? [Firestore] _clearCollection ($collectionName) failed [${e.code}]: ${e.message}',
+      );
+    } catch (e) {
+      debugPrint('? [Firestore] _clearCollection ($collectionName) failed: $e');
     }
-    await batch.commit();
-    debugPrint('? [Firestore] Collection $collectionName cleared.');
   }
 
   Future<void> seedCategories() async {
